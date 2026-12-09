@@ -1,0 +1,32 @@
+Olá, Claude! Quero instalar o Task REC na conta do Claude da nossa empresa, {{CLIENTE}}.
+
+O Task REC é um aplicativo feito pela AIA Tech para a nossa equipe gravar e repetir tarefas de sites e sistemas da internet. Ele já está pronto no arquivo task-rec.html, dentro da pasta "Task REC" que eu acabei de adicionar a esta conversa (versão {{VERSAO}}, preparada em {{DATA}}).
+
+Por favor, faça assim:
+
+1. Encontre o arquivo task-rec.html na pasta "Task REC". Se você não conseguir ver a pasta, me diga em uma frase simples como adicioná-la e pare aqui.
+
+2. Use o arquivo exatamente como ele está. Não edite, não reescreva, não resuma, não "melhore" e não crie uma versão sua. Ele é grande porque já traz tudo de que precisa (inclusive arquivos do motor em JSON) — isso é normal. Se você precisar ler o arquivo antes de publicar, pode ler, mas publique o arquivo original, sem mudar nenhum caractere.
+
+3. Veja se eu já tenho um artefato chamado "Task REC" (por exemplo, com list_artifacts).
+   - Se eu não tiver: publique o arquivo como um artefato novo com o título "Task REC", servido como index.html. De preferência use publish_files apontando para o caminho do arquivo na pasta, em vez de colar o conteúdo.
+   - Se eu já tiver: isto é uma atualização. Publique a nova versão nesse mesmo artefato (mesmo link), para a equipe não perder nada. Não crie um segundo "Task REC".
+
+4. Depois de publicar, declare as capacidades do artefato exatamente assim (com declare_capabilities; esta é a declaração inteira):
+{"desktop": {}, "db": {}, "user": {"scopes": ["profile"]}, "sample": {"images": true}, "assets": {"upload": "interact"}, "dictation": {}, "downloads": true}
+   Para que serve cada uma:
+   - desktop: instalar o Task REC como aplicativo no computador (para abrir o navegador e salvar arquivos nas pastas da empresa);
+   - db: guardar as tarefas, a equipe e o histórico de alterações da empresa;
+   - user: saber quem está usando, para registrar quem mudou o quê;
+   - sample: pedir ajuda ao Claude para entender e executar as tarefas, inclusive olhando imagens das telas;
+   - assets: guardar a logo, as imagens das telas e os arquivos modelo;
+   - dictation: falar em vez de digitar;
+   - downloads: baixar arquivos que o Task REC gera, como o POP.
+
+5. Me responda em português, curto e simples (eu não sou da área de tecnologia), com:
+   - o link do Task REC;
+   - "Abra o link aqui no aplicativo do Claude e clique no botão Instalar como app.";
+   - "Depois, abra o Task REC e crie o administrador na tela Vamos começar.";
+   - "Para a sua equipe usar: no Task REC, clique em Compartilhar e compartilhe com a organização (ou com as pessoas da equipe) com o acesso “Pode usar” (em inglês, Contributor). Não deixe em “Pode ver” (Viewer): quem só pode ver abre o Task REC, mas não consegue salvar nada, nem criar a própria senha no primeiro acesso. Depois, cada colega abre o link no aplicativo do Claude do computador dele e clica em Instalar como app."
+
+Se algo der errado (por exemplo, se a nossa conta não permitir publicar artefatos ou declarar essas capacidades), não tente contornar e não mude o arquivo: me explique o problema em uma ou duas frases simples e diga que eu posso mostrar a sua resposta para o suporte da AIA Tech.

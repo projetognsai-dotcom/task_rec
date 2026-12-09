@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verificação em duas etapas — Prefeitura Municipal de Exemplo</title><link rel="stylesheet" href="/assets/portal.css"></head>
+<body>
+<header class="top"><div class="in"><div class="brasao" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 3 6v6c0 5 3.8 9.4 9 10 5.2-.6 9-5 9-10V6z" fill="#17324f"/><path d="M8 12h8M12 8v8" stroke="#fff" stroke-width="2"/></svg></div>
+<div><h1>Prefeitura Municipal de Exemplo</h1><p>Portal do Contribuinte</p></div><a class="entrar" href="/login.html">Entrar</a></div></header>
+<nav class="tabs" aria-label="Menu principal"><div class="in"><a href="/index.html">Início</a><a href="/certidoes.html">Serviços</a><a href="/index.html#tributos">Tributos</a><a href="/index.html#legislacao">Legislação</a><a href="/index.html#ajuda">Ajuda</a></div></nav>
+<main>
+<h2>Verificação em duas etapas</h2>
+<form class="box" style="max-width:420px" onsubmit="event.preventDefault();location.href='/painel.html'">
+<p>Enviamos um código por SMS para o celular cadastrado.</p>
+<div class="field"><label for="codigo">Código de verificação</label><input id="codigo" name="codigo" autocomplete="one-time-code" inputmode="numeric"></div>
+<button class="btn" type="submit">Confirmar</button>
+</form>
+</main>
+<footer>Prefeitura Municipal de Exemplo · site fictício usado nos testes do Task REC</footer>
+</body></html>

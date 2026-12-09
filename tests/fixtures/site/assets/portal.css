@@ -1,0 +1,49 @@
+/* Fake "Prefeitura Municipal de Exemplo" portal — test fixture for the Task REC engine. */
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:#f4f6f8;color:#1d2733}
+a{color:#17508a}
+.top{background:#17324f;color:#fff}
+.top .in{max-width:1120px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;gap:16px}
+.brasao{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.brasao svg{width:28px;height:28px}
+.top h1{font-size:19px;margin:0;font-weight:700}
+.top p{margin:2px 0 0;font-size:13.5px;opacity:.85}
+.top .entrar{margin-left:auto;background:#fff;color:#17324f;text-decoration:none;font-weight:600;padding:8px 16px;border-radius:8px}
+.tabs{background:#1e3f63}
+.tabs .in{max-width:1120px;margin:0 auto;padding:0 24px;display:flex;gap:4px}
+.tabs a{color:#dfe8f2;text-decoration:none;padding:11px 16px;font-size:14.5px;border-radius:8px 8px 0 0}
+.tabs a.on{background:#f4f6f8;color:#17324f;font-weight:600}
+main{max-width:1120px;margin:0 auto;padding:28px 24px 60px}
+h2{font-size:22px;margin:0 0 18px;color:#17324f}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{display:block;background:#fff;border:1px solid #d9dee5;border-radius:10px;padding:18px 20px;text-decoration:none;color:inherit}
+.card:hover{border-color:#17508a;box-shadow:0 4px 14px rgba(23,50,79,.08)}
+.card b{display:block;font-size:16px;color:#17324f;margin-bottom:4px}
+.card span{color:#4b5866;font-size:14px}
+.crumbs{font-size:13px;color:#5d6b79;margin-bottom:12px}
+.crumbs a{color:#5d6b79}
+.box{background:#fff;border:1px solid #d9dee5;border-radius:12px;padding:24px 26px;max-width:620px}
+.lista a{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #d9dee5;border-radius:10px;padding:14px 18px;margin-bottom:10px;text-decoration:none;color:#17324f;font-weight:600}
+.lista a small{color:#5d6b79;font-weight:400}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.field input,.field select{width:100%;font:inherit;padding:10px 12px;border:1px solid #b9c3ce;border-radius:8px;background:#fff}
+.field small{color:#5d6b79;font-size:12.5px}
+.btn{display:inline-block;font:inherit;font-weight:600;border:0;border-radius:8px;padding:11px 20px;background:#17508a;color:#fff;cursor:pointer;text-decoration:none}
+.btn:hover{background:#123f6d}
+.btn.sec{background:#e8edf3;color:#17324f}
+.erro{background:#fdecec;color:#9b1c1c;border:1px solid #f3b9b9;border-radius:8px;padding:10px 12px;margin-bottom:14px;display:none}
+.erro.on{display:block}
+.ok{background:#e9f7ef;color:#155b33;border:1px solid #b8e2c8;border-radius:8px;padding:12px 14px;margin-bottom:16px}
+.captcha-box{display:flex;align-items:center;justify-content:space-between;width:304px;height:78px;border:1px solid #d3d3d3;border-radius:4px;background:#f9f9f9;box-shadow:0 0 4px rgba(0,0,0,.08);padding:0 12px 0 14px;margin:6px 0 20px}
+.captcha-check{display:flex;align-items:center;gap:12px;font-size:14px;color:#222;cursor:pointer}
+.captcha-check input{width:26px;height:26px;margin:0;cursor:pointer;accent-color:#1f9d55}
+.captcha-brand{text-align:center;font-size:9.5px;color:#555;line-height:1.3}
+.captcha-brand .logo{width:30px;height:30px;margin:0 auto 2px;border-radius:50%;border:3px solid #4a90d9;border-right-color:#999;border-bottom-color:#1c3aa9}
+.captcha-box.wait .captcha-brand .logo{animation:gira .7s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.captcha-box.done .captcha-brand .logo{border-color:#1f9d55}
+.res dl{display:grid;grid-template-columns:160px 1fr;gap:8px 12px;margin:0 0 20px}
+.res dt{color:#5d6b79}
+.res dd{margin:0;font-weight:600}
+footer{color:#6b7785;font-size:12.5px;text-align:center;padding:20px}

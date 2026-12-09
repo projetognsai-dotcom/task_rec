@@ -1,0 +1,106 @@
+/* Task REC — data node styles (prefix dt-): login, first run, team, history, versions,
+   plus the minimal fallbacks used only when TR.ui is missing (dt-fb-*). Tokens come from 10-base.css. */
+
+/* ---------- login / first run ---------- */
+.dt-auth { min-height: 100%; display: flex; flex-direction: column; align-items: center; padding: 56px 24px 40px; gap: 14px; }
+.dt-auth-brand { margin-bottom: 18px; display: flex; justify-content: center; }
+.dt-auth-brand .tr-logo.lg .mk { height: 58px; width: 228px; }
+.dt-auth-company { font-size: 14px; margin-top: -14px; min-height: 20px; text-align: center; }
+.dt-auth-card { width: 400px; max-width: 100%; padding: 28px 28px 24px; display: flex; flex-direction: column; gap: 16px; border: 1px solid var(--line, #2f2f2f); border-radius: var(--r-xl, 16px); background: var(--card, #202020); }
+.dt-auth.wide .dt-auth-card { width: 600px; }
+.dt-auth-title { font: 500 28px/1.15 var(--f-serif, Georgia, serif); color: #f2f2f2; }
+.dt-auth-lede { font-size: 14px; line-height: 1.5; margin-top: -8px; }
+.dt-auth-note { margin-top: 2px; }
+.dt-auth-note b { color: #fff; }
+.dt-auth-note > .i { color: var(--muted, #9b9b9b); }
+.dt-auth-foot { max-width: 420px; text-align: center; font-size: 12.5px; line-height: 1.5; }
+.dt-auth-card .btn-lg { margin-top: 4px; }
+.dt-forgot { align-self: center; font-size: 13px; color: var(--muted, #9b9b9b); background: none; border: 0; padding: 2px 4px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.dt-forgot:hover { color: #fff; }
+.dt-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+@media (max-width: 640px) { .dt-grid2 { grid-template-columns: 1fr; } .dt-grid2 > div:empty { display: none; } }
+.dt-alert { background: rgba(229, 18, 27, .1); border: 1px solid rgba(229, 18, 27, .38); color: var(--err-ink, #ff8c91); border-radius: var(--r, 10px); padding: 10px 12px; font-size: 13.5px; line-height: 1.45; }
+.dt-alert.info { background: #1f1f1f; border-color: #333; color: #d8d8d8; }
+.dt-pw { position: relative; }
+.dt-pw .input { padding-right: 84px; }
+.dt-eye { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); height: 28px; padding: 0 9px; border-radius: 7px; font-size: 12px; color: #bdbdbd; background: transparent; border: 0; cursor: pointer; }
+.dt-eye:hover { background: #363636; color: #fff; }
+
+/* ---------- member form ---------- */
+.dt-roles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.dt-role { display: flex; gap: 10px; align-items: flex-start; border: 1px solid #383838; border-radius: var(--r, 10px); padding: 10px 12px; cursor: pointer; background: #262626; }
+.dt-role:has(input:checked) { border-color: #9a9a9a; background: #2b2b2b; }
+.dt-role input { margin-top: 3px; accent-color: #f2f2f2; }
+.dt-role b { display: block; font-size: 13.5px; color: #f0f0f0; font-weight: 600; }
+.dt-role small { display: block; font-size: 12px; color: var(--muted, #9b9b9b); line-height: 1.4; margin-top: 2px; }
+.dt-cred { display: grid; gap: 8px; background: #1b1b1b; border: 1px solid #333; border-radius: var(--r, 10px); padding: 12px 14px; }
+.dt-cred > div { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.dt-cred b { font-size: 16px; color: #fff; letter-spacing: .02em; user-select: all; }
+
+/* ---------- team ---------- */
+.dt-team .page-head { margin-bottom: 4px; }
+.dt-team .sub { max-width: 640px; }
+.dt-team-list { display: flex; flex-direction: column; gap: 8px; }
+.dt-member { display: flex; align-items: center; gap: 14px; padding: 12px 14px 12px 16px; border-radius: 12px; }
+.dt-member.off { opacity: .62; }
+.dt-member .dt-av { background: #2f2f2f; color: #e6e6e6; }
+.dt-member .chip { flex: none; }
+.dt-mname b { font-size: 15px; font-weight: 600; color: #f0f0f0; }
+.dt-last { min-width: 150px; text-align: right; flex: none; white-space: nowrap; }
+.dt-empty { padding: 22px; display: flex; flex-direction: column; gap: 6px; }
+.dt-loading { padding: 24px 4px; }
+@media (max-width: 860px) { .dt-last { display: none; } }
+
+/* ---------- versions modal ---------- */
+.dt-versions-lede { font-size: 13px; margin-bottom: 12px; }
+.dt-vlist { display: flex; flex-direction: column; gap: 8px; max-height: 52vh; overflow-y: auto; padding-right: 2px; }
+.dt-vrow { display: flex; align-items: center; gap: 14px; border: 1px solid #333; border-radius: 12px; padding: 12px 14px; background: #1f1f1f; }
+.dt-vrow.current { border-color: #4a4a4a; background: #262626; }
+.dt-vhead { gap: 10px; }
+.dt-vhead b { font-size: 14px; color: #fff; }
+.dt-vsum { font-size: 13.5px; color: #e0e0e0; margin-top: 4px; line-height: 1.45; }
+.dt-vrow .btn { flex: none; }
+.dt-versions-foot { justify-content: space-between; }
+.dt-versions-foot .dt-orig { margin-right: auto; }
+
+/* ---------- history ---------- */
+.dt-filters { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 6px; }
+.dt-filter { display: flex; flex-direction: column; gap: 6px; min-width: 200px; flex: 1; font-size: 12.5px; color: var(--muted, #9b9b9b); }
+.dt-filter .select { color: var(--ink, #ececec); }
+.dt-hstatus { margin: 10px 0; }
+.dt-hlist { margin-top: 6px; }
+.dt-hlist > .spinner-wrap { padding: 24px 0; }
+.dt-day { margin: 22px 0 8px; }
+.dt-hgroup { padding: 4px 0; border-radius: 12px; }
+.dt-hline { display: flex; align-items: center; gap: 12px; padding: 9px 14px; font-size: 14px; line-height: 1.45; color: #cfcfcf; }
+.dt-hline + .dt-hline { border-top: 1px solid var(--line-soft, #242424); }
+.dt-htime { width: 44px; flex: none; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.dt-hav { width: 26px; height: 26px; font-size: 10.5px; background: #2f2f2f; color: #e6e6e6; }
+.dt-htext b { color: #fff; font-weight: 600; }
+.dt-target { color: #f2f2f2; }
+.dt-hline .btn-sm { flex: none; opacity: .75; }
+.dt-hline:hover .btn-sm { opacity: 1; }
+.dt-more { margin: 14px auto 0; display: flex; }
+
+/* ---------- fallbacks (only when TR.ui is not loaded) ---------- */
+.dt-fb-back { position: fixed; inset: 0; background: rgba(0, 0, 0, .62); display: grid; place-items: center; z-index: 400; padding: 24px; }
+.dt-fb-modal { width: 460px; max-width: 100%; max-height: calc(100vh - 48px); overflow: auto; background: #232323; border: 1px solid #3a3a3a; border-radius: 16px; padding: 18px 20px; color: #d6d6d6; }
+.dt-fb-title { font: 600 17px/1.3 var(--f-ui, sans-serif); color: #fff; margin-bottom: 10px; }
+.dt-fb-body { font-size: 14px; line-height: 1.55; }
+.dt-fb-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+.dt-fb-toasts { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); display: flex; flex-direction: column; gap: 8px; z-index: 700; }
+.dt-fb-toast { background: #1d1d1d; border: 1px solid #333; border-radius: 11px; padding: 10px 14px; font-size: 13.5px; color: #e4e4e4; }
+.dt-fb-toast.err { border-color: rgba(229, 18, 27, .5); }
+.dt-fb-menu { position: fixed; z-index: 500; background: #262626; border: 1px solid #3b3b3b; border-radius: 11px; padding: 6px; min-width: 220px; }
+.dt-fb-menu hr { border: 0; border-top: 1px solid #363636; margin: 5px 4px; }
+.dt-fb-mi { display: block; width: 100%; text-align: left; padding: 8px 10px; border-radius: 7px; color: #e6e6e6; background: none; border: 0; font-size: 13.5px; cursor: pointer; }
+.dt-fb-mi:hover { background: #313131; } .dt-fb-mi.danger { color: #ff8c91; } .dt-fb-mi:disabled { opacity: .4; }
+.dt-fb-header { display: flex; justify-content: space-between; align-items: center; padding: 0 32px; height: 74px; border-bottom: 1px solid #242424; }
+.dt-fb-hr { display: flex; align-items: center; gap: 12px; }
+.dt-fb-logo { width: 157px; height: 40px; color: #fff; }
+/* web viewer: "install the app" card under the logo on setup/login (PLAT-3) */
+.dt-auth-install { width: 400px; max-width: 100%; margin: -6px 0 4px; }
+.dt-auth.wide .dt-auth-install { width: 600px; }
+.dt-auth-install .bt { min-width: 200px; }
+.dt-auth-install > .row { flex-basis: 100%; padding-left: 48px; } /* button / note under the text */
+.dt-auth-install .dk-install-note { font-size: 12.5px; color: var(--muted, #9b9b9b); line-height: 1.45; }

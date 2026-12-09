@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notas fiscais — ERP Web Exemplo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:#eef1f5;color:#1f2937;display:grid;grid-template-columns:220px 1fr;grid-template-rows:54px 1fr;min-height:100vh}
+.top{grid-column:1/3;background:#0f766e;color:#fff;display:flex;align-items:center;padding:0 20px;gap:12px}
+.top b{font-size:17px}.top .emp{margin-left:auto;font-size:13px;opacity:.9}
+.side{background:#fff;border-right:1px solid #dde3ea;padding:14px 10px}
+.side a{display:block;padding:9px 12px;border-radius:8px;color:#374151;text-decoration:none;margin-bottom:2px}
+.side a.on{background:#e6f4f2;color:#0f766e;font-weight:600}
+main{padding:22px 26px}
+h1{font-size:20px;margin:0 0 16px}
+.panel{background:#fff;border:1px solid #dde3ea;border-radius:10px;padding:18px 20px;margin-bottom:18px}
+.panel h2{font-size:15px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 16px}
+.f label{display:block;font-size:12.5px;font-weight:600;color:#4b5563;margin-bottom:4px}
+.f input,.f select,.f textarea{width:100%;font:inherit;padding:8px 10px;border:1px solid #c7d0da;border-radius:7px;background:#fff}
+.f.wide{grid-column:span 2}.f.full{grid-column:1/-1}
+.radios{display:flex;gap:16px;padding-top:6px}
+.actions{display:flex;gap:10px;margin-top:16px;align-items:center}
+button{font:inherit;font-weight:600;border:0;border-radius:7px;padding:9px 16px;cursor:pointer}
+.pri{background:#0f766e;color:#fff}.sec{background:#e5e7eb;color:#1f2937}.del{background:none;color:#b91c1c;padding:4px 8px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #edf0f3}
+th{font-size:12px;text-transform:uppercase;color:#6b7280;letter-spacing:.03em}
+td.v{text-align:right;font-variant-numeric:tabular-nums}
+.toast{position:fixed;right:20px;bottom:20px;background:#111827;color:#fff;padding:10px 16px;border-radius:8px;display:none}
+.toast.on{display:block}
+.msg{color:#b91c1c;font-size:13px}
+</style></head>
+<body>
+<header class="top"><b>ERP Web Exemplo</b><span>· Fiscal</span><span class="emp">Contabilidade Exemplo Ltda · usuário: fiscal</span></header>
+<nav class="side" aria-label="Módulos">
+<a href="#">Início</a><a href="#" class="on">Notas fiscais</a><a href="#">Clientes</a><a href="#">Estoque</a><a href="#">Relatórios</a>
+</nav>
+<main>
+<h1>Notas fiscais</h1>
+<form class="panel" id="nf" novalidate>
+<h2>Lançar nota fiscal</h2>
+<div class="grid">
+<div class="f"><label for="numero">Número da NF</label><input id="numero" name="numero" inputmode="numeric"></div>
+<div class="f"><label for="serie">Série</label><input id="serie" name="serie" value="1"></div>
+<div class="f"><label for="emissao">Data de emissão</label><input id="emissao" name="emissao" type="date"></div>
+<div class="f"><label for="valor">Valor (R$)</label><input id="valor" name="valor" placeholder="0,00"></div>
+<div class="f wide"><label for="cliente">Cliente</label><select id="cliente" name="cliente"><option value="">Escolha o cliente…</option><option value="c1">Padaria Pão Quente Ltda</option><option value="c2">Mercado Bom Preço ME</option><option value="c3">Oficina Roda Viva EPP</option></select></div>
+<div class="f wide"><label for="cnpjcli">CNPJ do cliente</label><input id="cnpjcli" name="cnpjcli" placeholder="00.000.000/0000-00"></div>
+<div class="f wide"><span style="display:block;font-size:12.5px;font-weight:600;color:#4b5563">Tipo</span><div class="radios"><label><input type="radio" name="tipo" value="produto" checked> Produto</label><label><input type="radio" name="tipo" value="servico"> Serviço</label></div></div>
+<div class="f wide"><label><input type="checkbox" id="email" name="email"> Enviar por e-mail ao cliente</label></div>
+<div class="f full"><label for="descricao">Descrição</label><textarea id="descricao" name="descricao" rows="2"></textarea></div>
+</div>
+<div class="actions"><button class="pri" type="submit">Salvar nota</button><button class="sec" type="reset">Limpar</button><span class="msg" id="msg" role="alert"></span></div>
+</form>
+<section class="panel">
+<h2>Notas lançadas</h2>
+<table id="tabela"><thead><tr><th>Nº</th><th>Série</th><th>Emissão</th><th>Cliente</th><th>Tipo</th><th style="text-align:right">Valor (R$)</th><th></th></tr></thead>
+<tbody>
+<tr><td>1021</td><td>1</td><td>01/12/2026</td><td>Padaria Pão Quente Ltda</td><td>Produto</td><td class="v">1.250,00</td><td><button class="del" type="button">Excluir</button></td></tr>
+<tr><td>1022</td><td>1</td><td>02/12/2026</td><td>Mercado Bom Preço ME</td><td>Serviço</td><td class="v">480,90</td><td><button class="del" type="button">Excluir</button></td></tr>
+<tr><td>1023</td><td>1</td><td>03/12/2026</td><td>Oficina Roda Viva EPP</td><td>Produto</td><td class="v">3.100,00</td><td><button class="del" type="button">Excluir</button></td></tr>
+</tbody></table>
+<div class="actions"><button class="sec" type="button" id="exportar">Exportar relatório</button></div>
+</section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+  var form=document.getElementById('nf'), tb=document.querySelector('#tabela tbody'), msg=document.getElementById('msg'), toast=document.getElementById('toast');
+  function show(t){toast.textContent=t;toast.classList.add('on');setTimeout(function(){toast.classList.remove('on');},2500);}
+  function td(t,c){var e=document.createElement('td');e.textContent=t;if(c)e.className=c;return e;}
+  function bindDel(b){b.addEventListener('click',function(){if(confirm('Excluir esta nota?')){b.closest('tr').remove();show('Nota excluída');}});}
+  document.querySelectorAll('.del').forEach(bindDel);
+  form.addEventListener('submit',function(e){
+    e.preventDefault(); msg.textContent='';
+    var n=form.numero.value.trim(), cl=form.cliente, v=form.valor.value.trim(), d=form.emissao.value;
+    if(!n||!cl.value||!v||!d){msg.textContent='Preencha número, data, cliente e valor.';return;}
+    var tr=document.createElement('tr');
+    var dt=d.split('-').reverse().join('/');
+    var tipo=form.querySelector('input[name=tipo]:checked').value==='servico'?'Serviço':'Produto';
+    [n,form.serie.value,dt,cl.options[cl.selectedIndex].text,tipo].forEach(function(x){tr.appendChild(td(x));});
+    tr.appendChild(td(v,'v'));
+    var c=document.createElement('td'),b=document.createElement('button');b.className='del';b.type='button';b.textContent='Excluir';bindDel(b);c.appendChild(b);tr.appendChild(c);
+    tb.appendChild(tr); form.reset(); show('Nota '+n+' salva com sucesso');
+  });
+  document.getElementById('exportar').addEventListener('click',function(){
+    var rows=[['Numero','Serie','Emissao','Cliente','Tipo','Valor']];
+    tb.querySelectorAll('tr').forEach(function(tr){rows.push(Array.from(tr.children).slice(0,6).map(function(x){return x.textContent;}));});
+    var blob=new Blob([rows.map(function(r){return r.join(';');}).join('\n')],{type:'text/csv'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='notas-lancadas.csv';document.body.appendChild(a);a.click();a.remove();
+  });
+})();
+</script>
+</body></html>

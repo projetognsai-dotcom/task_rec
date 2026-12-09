@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Certidão emitida — Prefeitura Municipal de Exemplo</title><link rel="stylesheet" href="/assets/portal.css"></head>
+<body>
+<header class="top"><div class="in"><div class="brasao" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 3 6v6c0 5 3.8 9.4 9 10 5.2-.6 9-5 9-10V6z" fill="#17324f"/><path d="M8 12h8M12 8v8" stroke="#fff" stroke-width="2"/></svg></div>
+<div><h1>Prefeitura Municipal de Exemplo</h1><p>Portal do Contribuinte</p></div><a class="entrar" href="/login.html">Entrar</a></div></header>
+<nav class="tabs" aria-label="Menu principal"><div class="in"><a href="/index.html">Início</a><a href="/certidoes.html" class="on">Serviços</a><a href="/index.html#tributos">Tributos</a><a href="/index.html#legislacao">Legislação</a><a href="/index.html#ajuda">Ajuda</a></div></nav>
+<main>
+<div class="crumbs"><a href="/index.html">Início</a> › <a href="/certidoes.html">Certidões</a> › Resultado</div>
+<h2>Certidão emitida</h2>
+<div class="box res">
+<div class="ok"><b>Certidão negativa de débitos emitida com sucesso.</b></div>
+<dl><dt>CNPJ</dt><dd id="r-cnpj">—</dd><dt>Situação</dt><dd>NADA CONSTA</dd><dt>Número</dt><dd id="r-num">—</dd><dt>Validade</dt><dd>90 dias</dd><dt>Finalidade</dt><dd id="r-fin">—</dd></dl>
+<a class="btn" id="baixar" href="/baixar/certidao.pdf">Baixar certidão</a>
+<a class="btn sec" href="/certidoes.html">Emitir outra</a>
+</div>
+</main>
+<footer>Prefeitura Municipal de Exemplo · site fictício usado nos testes do Task REC</footer>
+<script>
+(function(){var q=new URLSearchParams(location.search);var c=q.get('cnpj')||'';
+document.getElementById('r-cnpj').textContent=c;document.getElementById('r-fin').textContent={licitacao:'Licitação',cadastro:'Cadastro de fornecedor',outros:'Outros'}[q.get('finalidade')]||'Outros';
+document.getElementById('r-num').textContent='CND-2026-'+(c.replace(/\D/g,'').slice(0,6)||'000000');
+document.getElementById('baixar').href='/baixar/certidao.pdf?cnpj='+encodeURIComponent(c);})();
+</script>
+</body></html>

@@ -1,0 +1,19 @@
+{
+  "name": "task-rec-engine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Motor local do Task REC: controla o navegador (Playwright) e o cofre (Bitwarden CLI). Protocolo JSON Lines em stdin/stdout; logs em stderr.",
+  "type": "module",
+  "main": "engine.mjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@bitwarden/cli": "2026.11.1",
+    "playwright-core": "1.65.2"
+  },
+  "scripts": {
+    "start": "node engine.mjs",
+    "test": "node test/run-all.mjs"
+  }
+}

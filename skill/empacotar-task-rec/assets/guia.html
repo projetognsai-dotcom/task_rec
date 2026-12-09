@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Como instalar o Task REC</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Filled by empacotar.py (JSON, every "<" written as \u003c). Opened directly, the guide shows demo data. -->
+<script type="application/json" id="guia-dados">{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<style>
+@page { size: A4; margin: 0; }
+:root {
+  --ink: #17171b; --ink2: #3b3b43; --muted: #62626b; --dim: #8d8d96; --line: #e7e5df; --soft: #f4f3ef; --soft2: #ecebe6;
+  --rec: #E5121B; --accent: #E5121B; --accent-ink: #fff; --dark: #0b0b0c;
+  --amber: #8a5300; --amberbg: #fff5e0; --amberline: #f3c66b; --ok: #1f8a4c;
+  --win: #ffffff; --winbar: #f3f3f3; --winline: #dcdcdc; --sel: #cce4f7; --winblue: #0067c0;
+  --cl-bg: #faf9f5; --cl-side: #f0eee6; --cl-line: #e3dfd3; --cl-ink: #2b2a27; --cl-or: #d97757;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: Inter, "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+}
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body { margin: 0; padding: 0; }
+body { font-family: var(--sans); color: var(--ink); font-size: 15px; line-height: 1.45; }
+@media screen { body { background: #5f5f66; } .page { margin: 12px auto; box-shadow: 0 6px 30px rgba(0,0,0,.35); } }
+svg { display: block; }
+b, strong { font-weight: 650; }
+
+/* ---------- page frame ---------- */
+.page { width: 210mm; height: 297mm; position: relative; overflow: hidden; background: #fff; padding: 13mm 15mm 0; break-after: page; page-break-after: always; display: flex; flex-direction: column; }
+.page:last-child { break-after: auto; page-break-after: auto; }
+.ph { display: flex; align-items: center; justify-content: space-between; height: 34px; border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 18px; flex: none; }
+.ph-l { display: flex; align-items: center; gap: 12px; color: var(--ink); }
+.ph-logo { height: 22px; width: auto; aspect-ratio: 846/216; color: var(--ink); }
+.ph-doc { font-size: 12px; color: var(--muted); font-weight: 500; letter-spacing: .02em; border-left: 1px solid var(--line); padding-left: 12px; }
+.ph-r { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); font-weight: 600; }
+.dots { display: flex; gap: 5px; }
+.dots i { width: 18px; height: 6px; border-radius: 3px; background: var(--soft2); }
+.dots i.done { background: #f2a3a6; }
+.dots i.on { background: var(--rec); }
+.pf { margin-top: auto; height: 13mm; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); font-size: 11px; color: var(--dim); flex: none; }
+.pf .sig { display: flex; align-items: center; gap: 4px; }
+.pf .sig svg { height: 8px; width: auto; aspect-ratio: 272/100; color: var(--muted); }
+
+/* ---------- step heading ---------- */
+.sh { display: flex; gap: 18px; align-items: center; margin-bottom: 16px; flex: none; }
+.sn { width: 74px; height: 74px; border-radius: 50%; background: var(--rec); color: #fff; font: 800 40px/74px var(--sans); text-align: center; flex: none; box-shadow: 0 0 0 7px #fde3e4; }
+.sh h1 { font-family: var(--serif); font-weight: 600; font-size: 33px; line-height: 1.12; margin: 0 0 5px; letter-spacing: -.01em; }
+.sh p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.4; }
+h1.big { font-family: var(--serif); font-weight: 600; font-size: 36px; line-height: 1.1; margin: 4px 0 6px; letter-spacing: -.01em; }
+p.lede { margin: 0 0 18px; color: var(--muted); font-size: 16px; }
+
+/* ---------- illustration stage ---------- */
+.stage { position: relative; height: 470px; border-radius: 18px; background: var(--soft); background-image: radial-gradient(#dedcd5 1px, transparent 1px); background-size: 16px 16px; flex: none; overflow: hidden; }
+.co { position: absolute; width: 32px; height: 32px; border-radius: 50%; background: var(--rec); color: #fff; font: 800 16px/32px var(--sans); text-align: center; box-shadow: 0 0 0 4px rgba(229,18,27,.2), 0 3px 8px rgba(0,0,0,.25); z-index: 30; }
+.ring { outline: 3px solid var(--rec) !important; outline-offset: 3px; }
+.cur { position: absolute; width: 22px; height: 30px; z-index: 31; filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
+.ok { color: var(--ok); }
+
+/* ---------- "do this" list + boxes ---------- */
+.do { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 9px; flex: none; }
+.do li { display: flex; gap: 12px; align-items: flex-start; font-size: 15.5px; line-height: 1.42; }
+.do .n { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--rec); color: #fff; font: 800 13.5px/26px var(--sans); text-align: center; margin-top: 0; }
+.do em { font-style: normal; font-weight: 650; background: #fdeaea; color: #a40d13; padding: 0 5px; border-radius: 4px; white-space: nowrap; }
+.kk { display: inline-block; font: 700 12.5px/1 var(--sans); border: 1px solid #c9c9cf; border-bottom-width: 3px; border-radius: 5px; padding: 3px 6px 2px; background: #fff; color: var(--ink); vertical-align: 1px; }
+.boxes { display: flex; gap: 12px; margin-top: 14px; flex: none; }
+.tip, .mac, .note { flex: 1; border-radius: 12px; padding: 11px 14px; font-size: 13.5px; line-height: 1.42; display: flex; gap: 10px; align-items: flex-start; }
+.tip { background: var(--amberbg); border: 1px solid var(--amberline); color: #4d3400; }
+.mac { background: #f1f1f4; border: 1px solid #dcdce3; color: var(--ink2); }
+.note { background: #eef6f1; border: 1px solid #bfe0cc; color: #17442b; }
+.tip svg, .mac svg, .note svg { width: 20px; height: 20px; flex: none; margin-top: 1px; }
+.lbl { font-weight: 750; display: block; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 1px; }
+
+/* ---------- generic window (Windows-like) ---------- */
+.win { position: absolute; background: var(--win); border: 1px solid #cfcfcf; border-radius: 9px; box-shadow: 0 14px 34px rgba(0,0,0,.16), 0 2px 6px rgba(0,0,0,.08); overflow: hidden; font-size: 12px; color: #1b1b1b; display: flex; flex-direction: column; }
+.tb { height: 30px; background: var(--winbar); display: flex; align-items: center; gap: 8px; padding-left: 11px; font-size: 12px; color: #222; flex: none; border-bottom: 1px solid #e6e6e6; }
+.tb .t { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tb .ic { width: 16px; height: 16px; flex: none; }
+.wc { display: flex; height: 100%; }
+.wc i { width: 38px; height: 100%; position: relative; }
+.wc i::before, .wc i::after { content: ""; position: absolute; left: 50%; top: 50%; }
+.wc .mn::before { width: 10px; height: 1px; background: #333; transform: translate(-50%, -50%); }
+.wc .mx::before { width: 9px; height: 9px; border: 1px solid #333; transform: translate(-50%, -50%); }
+.wc .cl::before, .wc .cl::after { width: 12px; height: 1px; background: #333; }
+.wc .cl::before { transform: translate(-50%, -50%) rotate(45deg); }
+.wc .cl::after { transform: translate(-50%, -50%) rotate(-45deg); }
+.dark .tb { background: #131313; color: #e6e6e6; border-bottom-color: #262626; }
+.dark .wc .mn::before, .dark .wc .cl::before, .dark .wc .cl::after { background: #ddd; }
+.dark .wc .mx::before { border-color: #ddd; }
+
+/* explorer */
+.addr { height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 10px; border-bottom: 1px solid #ececec; flex: none; }
+.addr .nv { color: #888; font-size: 15px; letter-spacing: 6px; }
+.addr .ab { flex: 1.6; height: 24px; border: 1px solid #e0e0e0; border-radius: 5px; display: flex; align-items: center; padding: 0 8px; color: #333; background: #fafafa; white-space: nowrap; overflow: hidden; }
+.addr .sb { flex: 1; height: 24px; border: 1px solid #e0e0e0; border-radius: 5px; display: flex; align-items: center; gap: 5px; padding: 0 8px; color: #999; white-space: nowrap; overflow: hidden; }
+.addr .sb svg { width: 12px; height: 12px; }
+.exp { flex: 1; display: flex; min-height: 0; }
+.pane { width: 128px; border-right: 1px solid #efefef; padding: 8px 6px; display: grid; align-content: start; gap: 2px; }
+.pane div { display: flex; align-items: center; gap: 7px; padding: 5px 7px; border-radius: 5px; color: #333; white-space: nowrap; }
+.pane div.on { background: #e5f0fb; }
+.pane svg { width: 15px; height: 15px; flex: none; }
+.files { flex: 1; padding: 6px 8px; min-width: 0; }
+.fh, .fr { display: grid; grid-template-columns: 1fr 62px 104px; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 5px; white-space: nowrap; }
+.fh { color: #777; font-size: 11px; border-bottom: 1px solid #f0f0f0; border-radius: 0; margin-bottom: 3px; }
+.fr .nm { display: flex; align-items: center; gap: 8px; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.fr .nm span { overflow: hidden; text-overflow: ellipsis; }
+.fr .nm svg { width: 18px; height: 18px; flex: none; }
+.fr.sel { background: var(--sel); }
+.fr .d { color: #777; }
+/* context menu */
+.ctx { position: absolute; background: #fff; border: 1px solid #d6d6d6; border-radius: 9px; box-shadow: 0 12px 30px rgba(0,0,0,.18); padding: 5px; font-size: 12.5px; z-index: 10; }
+.ctx div { display: flex; align-items: center; gap: 10px; padding: 7px 12px; border-radius: 5px; color: #222; white-space: nowrap; }
+.ctx div svg { width: 15px; height: 15px; flex: none; color: #555; }
+.ctx div.hl { background: #e8f1fb; font-weight: 650; }
+.ctx hr { border: 0; border-top: 1px solid #ececec; margin: 4px 6px; }
+/* dialog */
+.dlg { position: absolute; background: #fff; border: 1px solid #cfcfcf; border-radius: 9px; box-shadow: 0 16px 40px rgba(0,0,0,.2); overflow: hidden; font-size: 12px; z-index: 12; }
+.dlg .db { padding: 12px 14px; display: grid; gap: 8px; }
+.dlg h4 { margin: 0; font-size: 14px; font-weight: 650; color: #1b1b1b; }
+.dlg .fld { height: 26px; border: 1px solid #c8c8c8; border-radius: 4px; display: flex; align-items: center; padding: 0 7px; white-space: nowrap; overflow: hidden; color: #333; font-size: 11.5px; background: #fff; }
+.dlg .chk { display: flex; align-items: center; gap: 7px; color: #333; }
+.dlg .chk i { width: 14px; height: 14px; border-radius: 3px; background: var(--winblue); position: relative; }
+.dlg .chk i::after { content: ""; position: absolute; left: 4px; top: 1px; width: 4px; height: 8px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.dlg .bt { display: flex; justify-content: flex-end; gap: 8px; padding: 10px 14px; background: #f7f7f7; border-top: 1px solid #ececec; }
+.wbtn { height: 28px; padding: 0 16px; border-radius: 5px; border: 1px solid #c9c9c9; background: #fff; display: inline-flex; align-items: center; font-size: 12px; color: #222; white-space: nowrap; }
+.wbtn.pri { background: var(--winblue); border-color: var(--winblue); color: #fff; font-weight: 600; }
+
+/* result chip */
+.res { position: absolute; background: #fff; border: 1px solid #d9eadf; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,.1); display: flex; align-items: center; gap: 12px; padding: 12px 16px; z-index: 11; }
+.res .big { width: 48px; height: 48px; flex: none; }
+.res .t1 { font-size: 11.5px; color: var(--muted); }
+.res .t2 { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+.res .t2 svg { width: 18px; height: 18px; color: var(--ok); }
+
+/* ---------- Claude app (generic, simplified) ---------- */
+.clw { background: var(--cl-bg); color: var(--cl-ink); }
+.clw .tb { background: var(--cl-side); border-bottom-color: var(--cl-line); }
+.clmark { color: var(--cl-or); }
+.clbody { flex: 1; display: flex; min-height: 0; }
+.clside { width: 124px; background: var(--cl-side); border-right: 1px solid var(--cl-line); padding: 10px 8px; display: grid; align-content: start; gap: 3px; font-size: 11.5px; }
+.clside .it { display: flex; align-items: center; gap: 7px; padding: 6px 7px; border-radius: 7px; white-space: nowrap; color: #44423d; }
+.clside .it svg { width: 14px; height: 14px; flex: none; }
+.clside .new { font-weight: 650; color: var(--cl-ink); background: #fff; border: 1px solid var(--cl-line); }
+.clside .new .pl { width: 18px; height: 18px; border-radius: 50%; background: var(--cl-or); color: #fff; display: grid; place-items: center; }
+.clside .new .pl svg { width: 11px; height: 11px; }
+.clside .cap { font-size: 10px; color: #8d8a80; margin: 10px 7px 2px; text-transform: uppercase; letter-spacing: .06em; }
+.clside .bar { height: 8px; border-radius: 4px; background: #e2dfd5; margin: 6px 7px; }
+.clmain { flex: 1; display: flex; flex-direction: column; padding: 14px 16px; min-width: 0; position: relative; }
+.greet { margin: auto 0 14px; text-align: center; font-family: var(--serif); font-size: 22px; color: #3a3833; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.greet svg { width: 22px; height: 22px; }
+.comp { border: 1px solid #dcd8cc; background: #fff; border-radius: 14px; padding: 10px 11px 9px; box-shadow: 0 2px 8px rgba(0,0,0,.05); font-size: 12px; position: relative; }
+.comp .ph2 { color: #9a978d; min-height: 20px; }
+.comp .row { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+.comp .lft { display: flex; align-items: center; gap: 6px; }
+.cbtn { width: 28px; height: 28px; border: 1px solid #dcd8cc; border-radius: 8px; display: grid; place-items: center; color: #4a4842; background: #fff; }
+.cbtn svg { width: 15px; height: 15px; }
+.send { width: 28px; height: 28px; border-radius: 8px; background: var(--cl-or); color: #fff; display: grid; place-items: center; }
+.send svg { width: 15px; height: 15px; }
+.fchip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #dcd8cc; background: #f6f4ee; border-radius: 8px; padding: 4px 9px; font-weight: 600; font-size: 11.5px; color: #3a3833; white-space: nowrap; }
+.fchip svg { width: 15px; height: 15px; }
+.pasted { color: #3a3833; font-size: 11px; line-height: 1.45; margin-top: 7px; max-height: 64px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+.bub-me { align-self: flex-end; max-width: 86%; background: #eeebe2; border-radius: 12px; padding: 8px 10px; font-size: 11px; color: #3a3833; }
+.bub-ai { display: flex; gap: 8px; margin-top: 12px; font-size: 12.5px; line-height: 1.45; }
+.bub-ai > svg { width: 20px; height: 20px; flex: none; margin-top: 1px; }
+.art { display: flex; align-items: center; gap: 10px; border: 1px solid #dcd8cc; background: #fff; border-radius: 10px; padding: 9px 10px; margin: 9px 0 7px; }
+.art .ai { width: 34px; height: 34px; flex: none; }
+.art .a1 { font-weight: 700; font-size: 13px; }
+.art .a2 { font-size: 10.5px; color: #8d8a80; }
+.art .open { margin-left: auto; font-size: 11px; font-weight: 600; color: #fff; background: var(--cl-ink); border-radius: 7px; padding: 5px 9px; white-space: nowrap; }
+
+/* ---------- Task REC app (dark, simplified) ---------- */
+.trw { background: #191919; color: #ececec; border-color: #333; }
+.trw .tb { background: #121212; color: #ddd; border-bottom-color: #262626; }
+.tr-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid #2a2a2a; }
+.tr-slot { border: 1px dashed #4a4a4a; border-radius: 8px; color: #9b9b9b; font-size: 10.5px; padding: 6px 9px; white-space: nowrap; }
+.tr-logo { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.tr-logo svg.mk { height: 22px; width: auto; aspect-ratio: 846/216; color: #fff; }
+.tr-logo .sg { font-size: 7px; color: #9b9b9b; display: flex; align-items: center; gap: 3px; }
+.tr-logo .sg svg { height: 6px; width: auto; aspect-ratio: 272/100; color: #ddd; }
+.tr-banner { margin: 14px; border: 1px solid #333; background: #202020; border-radius: 12px; padding: 14px; display: grid; gap: 11px; }
+.tr-banner .bt1 { display: flex; gap: 10px; align-items: flex-start; font-size: 12.5px; line-height: 1.4; color: #e6e6e6; }
+.tr-banner .bt1 svg { width: 20px; height: 20px; flex: none; color: #9b9b9b; }
+.trbtn { justify-self: start; display: inline-flex; align-items: center; gap: 7px; background: #fff; color: #111; border-radius: 9px; padding: 8px 13px; font-weight: 650; font-size: 12.5px; white-space: nowrap; }
+.trbtn svg { width: 15px; height: 15px; }
+.tr-ghost { margin: 0 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+.tr-ghost div { height: 60px; border-radius: 10px; background: #202020; border: 1px solid #2a2a2a; }
+.tr-card { background: #202020; border: 1px solid #2f2f2f; border-radius: 14px; padding: 16px 18px; }
+.tr-card h3 { font-family: var(--serif); font-weight: 500; font-size: 23px; margin: 0 0 3px; color: #f2f2f2; }
+.tr-card .le { font-size: 10.5px; color: #9b9b9b; margin: 0 0 11px; line-height: 1.4; }
+.tr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 12px; }
+.tr-f { display: grid; gap: 4px; font-size: 10.5px; color: #cfcfcf; font-weight: 600; }
+.tr-in { height: 27px; border-radius: 7px; background: #2c2c2c; border: 1px solid #3a3a3a; display: flex; align-items: center; padding: 0 8px; font-weight: 400; color: #8a8a8a; font-size: 11px; white-space: nowrap; overflow: hidden; }
+.tr-in.v { color: #f0f0f0; }
+.tr-wide { margin-top: 12px; width: 100%; justify-content: center; display: flex; }
+
+/* ---------- notepad ---------- */
+.npm { display: flex; gap: 14px; padding: 5px 12px; font-size: 11.5px; color: #333; border-bottom: 1px solid #ececec; flex: none; }
+.npt { padding: 9px 12px; font-family: Consolas, "Cascadia Mono", "DejaVu Sans Mono", monospace; font-size: 10.5px; line-height: 1.6; color: #1b1b1b; white-space: pre-wrap; overflow: hidden; flex: 1; }
+.npt span { background: #b3d7ff; }
+
+/* ---------- keycaps ---------- */
+.keys { position: absolute; display: flex; align-items: center; gap: 8px; z-index: 12; }
+.kc { min-width: 54px; height: 50px; padding: 0 12px; border: 1px solid #c4c4cc; border-bottom-width: 5px; border-radius: 10px; background: #fff; display: inline-flex; align-items: center; justify-content: center; font: 700 17px var(--sans); color: #222; box-shadow: 0 3px 8px rgba(0,0,0,.08); }
+.kc.wide { min-width: 104px; gap: 8px; }
+.kc.wide svg { width: 20px; height: 20px; }
+.kc.hot { border-color: var(--rec); color: var(--rec); }
+.keys .pl { font: 700 18px var(--sans); color: #999; }
+.keys .kl { font-size: 13px; color: var(--ink2); margin-left: 4px; line-height: 1.3; }
+.keys .kl b { display: block; font-size: 14px; color: var(--ink); }
+
+/* start search */
+.start { position: absolute; background: #f3f3f3; border: 1px solid #d6d6d6; border-radius: 12px; box-shadow: 0 14px 34px rgba(0,0,0,.16); padding: 14px; font-size: 12px; }
+.sbox { height: 34px; border-radius: 17px; background: #fff; border: 1px solid #d2d2d2; display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: 13px; }
+.sbox svg { width: 15px; height: 15px; color: #666; }
+.sbox .caret { width: 1px; height: 16px; background: #222; margin-left: -6px; }
+.best { margin-top: 14px; font-size: 11px; color: #666; font-weight: 600; }
+.bres { margin-top: 8px; background: #fff; border: 1px solid #e3e3e3; border-radius: 10px; padding: 16px 12px 14px; display: grid; justify-items: center; gap: 6px; text-align: center; }
+.bres svg.big { width: 46px; height: 46px; }
+.bres .n1 { font-size: 15px; font-weight: 700; }
+.bres .n2 { font-size: 11px; color: #777; margin-top: -4px; }
+.bres .wbtn { margin-top: 6px; }
+
+/* arrows between panels */
+.arrow { position: absolute; z-index: 9; color: #9a978d; }
+
+/* ---------- cover ---------- */
+.cover { background: var(--dark); color: #fff; padding: 0; }
+.cv-brk { position: absolute; inset: 12mm; pointer-events: none; }
+.cv-brk i { position: absolute; width: 34px; height: 34px; border-color: #fff; border-style: solid; opacity: .9; }
+.cv-brk .a { left: 0; top: 0; border-width: 3px 0 0 3px; }
+.cv-brk .b { right: 0; top: 0; border-width: 3px 3px 0 0; }
+.cv-brk .c { left: 0; bottom: 0; border-width: 0 0 3px 3px; }
+.cv-brk .d { right: 0; bottom: 0; border-width: 0 3px 3px 0; }
+.cv-in { position: absolute; inset: 26mm 24mm 22mm; display: flex; flex-direction: column; }
+.cv-kick { font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: #ff5a60; display: flex; align-items: center; gap: 10px; }
+.cv-kick i { width: 10px; height: 10px; border-radius: 50%; background: var(--rec); }
+.cv-logos { display: flex; align-items: center; gap: 26px; margin: 26px 0 30px; }
+.cv-client { background: #fff; border-radius: 16px; height: 112px; min-width: 200px; max-width: 290px; padding: 16px 22px; display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--ink); box-shadow: 0 0 0 1px rgba(255,255,255,.1); }
+.cv-client img { max-height: 80px; max-width: 246px; object-fit: contain; display: block; }
+.ini { width: 54px; height: 54px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font: 800 20px/54px var(--sans); text-align: center; flex: none; }
+.cv-client .cn { font-weight: 750; font-size: 18px; line-height: 1.2; }
+.cv-x { color: #66666e; font-size: 30px; font-weight: 300; }
+.cv-tr { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.cv-tr svg.mk { width: 250px; height: auto; aspect-ratio: 846/216; color: #fff; }
+.cv-tr .sg { font-size: 11px; color: #a3a3ab; display: flex; align-items: center; gap: 5px; margin-right: 4px; }
+.cv-tr .sg svg { height: 9px; width: auto; aspect-ratio: 272/100; color: #e6e6e6; }
+.cv-title { font-family: var(--serif); font-weight: 600; font-size: 54px; line-height: 1.04; letter-spacing: -.015em; margin: 0; }
+.cv-sub { font-size: 20px; color: #c3c3ca; margin: 14px 0 0; line-height: 1.4; max-width: 540px; }
+.cv-sub b { color: #fff; }
+.cv-chips { display: flex; flex-wrap: wrap; gap: 9px; margin: 24px 0 0; }
+.cv-chips span { display: inline-flex; align-items: center; gap: 7px; border: 1px solid #33333a; background: #151518; border-radius: 999px; padding: 7px 13px; font-size: 13px; color: #e2e2e6; }
+.cv-chips svg { width: 15px; height: 15px; color: #ff5a60; }
+.cv-lbl { margin-top: auto; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #8a8a93; margin-bottom: 12px; }
+.cv-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.cv-steps > div { background: #151518; border: 1px solid #2a2a30; border-radius: 16px; padding: 16px 16px 17px; display: flex; flex-direction: column; gap: 14px; font-size: 15px; font-weight: 500; line-height: 1.3; color: #ececf0; min-height: 128px; }
+.cs-top { display: flex; align-items: center; justify-content: space-between; }
+.cs-top svg { width: 34px; height: 34px; }
+.cs-top svg.wl { color: #fff; width: 30px; height: 30px; }
+.cs-top svg.ap { border-radius: 8px; box-shadow: 0 0 0 1px #33333a; }
+.cv-steps b { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--rec); color: #fff; font: 800 17px/34px var(--sans); text-align: center; }
+.cv-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #8a8a93; margin-top: 18px; padding-top: 14px; border-top: 1px solid #222228; }
+
+/* ---------- page 2 ---------- */
+.req { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: none; }
+.rq { border: 1px solid var(--line); border-radius: 16px; padding: 15px 16px; display: flex; gap: 14px; align-items: flex-start; background: #fff; }
+.rq .ri { width: 50px; height: 50px; border-radius: 14px; background: #fdeaea; color: var(--rec); display: grid; place-items: center; flex: none; }
+.rq .ri svg { width: 27px; height: 27px; }
+.rq h3 { margin: 1px 0 4px; font-size: 16px; line-height: 1.25; }
+.rq p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.4; }
+.sec { font-family: var(--serif); font-size: 23px; font-weight: 600; margin: 24px 0 12px; flex: none; }
+.pack { display: grid; grid-template-columns: 196px 1fr; gap: 18px; align-items: stretch; flex: none; }
+.zipcard { border-radius: 16px; background: var(--soft); display: grid; justify-items: center; align-content: center; gap: 10px; padding: 18px 14px; text-align: center; font-size: 12.5px; color: var(--ink2); }
+.zipcard svg.z { width: 64px; height: 64px; }
+.zipcard .zn { font-weight: 650; font-size: 12.5px; color: var(--ink); line-height: 1.3; word-break: break-word; }
+.zipcard .arr { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--muted); }
+.zipcard .arr svg { width: 16px; height: 16px; }
+.inside { border: 1px solid var(--line); border-radius: 16px; padding: 6px 16px; }
+.inside .hd { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 15px; padding: 9px 0 8px; border-bottom: 1px solid var(--line); }
+.inside .hd svg { width: 26px; height: 26px; }
+.fi { display: flex; gap: 13px; align-items: center; padding: 10px 0; border-bottom: 1px solid #f0efea; }
+.fi:last-child { border-bottom: 0; }
+.fi svg { width: 34px; height: 34px; flex: none; }
+.fi .fn { font-weight: 700; font-size: 14px; }
+.fi .fd { font-size: 13px; color: var(--muted); line-height: 1.35; }
+.who { margin-top: 18px; display: flex; gap: 12px; flex: none; }
+.flow { display: flex; align-items: stretch; gap: 8px; flex: none; }
+.fl { flex: 1; border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: flex; gap: 12px; align-items: center; font-size: 13.5px; line-height: 1.38; color: var(--ink2); }
+.fl b { color: var(--ink); }
+.fli { width: 46px; height: 46px; border-radius: 13px; background: var(--soft); display: grid; place-items: center; flex: none; }
+.fli svg { width: 28px; height: 28px; }
+.fli.dk { background: none; }
+.fli.dk svg { width: 46px; height: 46px; border-radius: 11px; }
+.fla { width: 26px; height: 20px; color: #b9b7af; align-self: center; flex: none; }
+.check { margin-top: 12px; display: flex; align-items: center; gap: 10px; background: #eef7f1; border: 1px solid #c3e3cf; border-radius: 12px; padding: 10px 14px; font-size: 14px; color: #17442b; flex: none; }
+.check .cc { width: 26px; height: 26px; border-radius: 50%; background: var(--ok); color: #fff; display: grid; place-items: center; flex: none; }
+.check .cc svg { width: 15px; height: 15px; }
+.check b { color: #0f3a22; }
+
+/* ---------- team page ---------- */
+.tcols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; flex: none; }
+.tcol { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+.tcol .tv { height: 214px; background: var(--soft); background-image: radial-gradient(#dedcd5 1px, transparent 1px); background-size: 16px 16px; position: relative; padding: 14px; display: flex; align-items: center; justify-content: center; }
+.tcol .tt { padding: 12px 14px 14px; font-size: 13.5px; line-height: 1.42; color: var(--ink2); }
+.tcol .tt h3 { margin: 0 0 5px; font-size: 15.5px; color: var(--ink); display: flex; gap: 8px; align-items: center; }
+.tcol .tt h3 b { width: 24px; height: 24px; border-radius: 50%; background: var(--rec); color: #fff; font: 800 12.5px/24px var(--sans); text-align: center; flex: none; }
+.mini { background: #fff; border: 1px solid #d6d6d6; border-radius: 10px; box-shadow: 0 10px 24px rgba(0,0,0,.12); width: 100%; font-size: 11px; overflow: hidden; position: relative; }
+.mini .mh { padding: 9px 11px; font-weight: 700; font-size: 12px; border-bottom: 1px solid #eee; }
+.mini .mb { padding: 9px 11px; display: grid; gap: 7px; }
+.radio { display: flex; gap: 8px; align-items: flex-start; padding: 6px 7px; border-radius: 7px; line-height: 1.3; }
+.radio i { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid #999; flex: none; margin-top: 1px; position: relative; }
+.radio.on { background: #f4f3ef; }
+.radio.on i { border-color: var(--cl-ink); }
+.radio.on i::after { content: ""; position: absolute; inset: 2.5px; border-radius: 50%; background: var(--cl-ink); }
+.radio small { display: block; color: #888; font-size: 10px; }
+.mini .mf { display: flex; justify-content: flex-end; padding: 8px 11px; border-top: 1px solid #eee; }
+.mini .mf span { background: var(--cl-ink); color: #fff; border-radius: 7px; padding: 6px 11px; font-weight: 650; }
+.radio .lvrow { display: flex; align-items: center; gap: 5px; margin-top: 4px; white-space: nowrap; }
+.radio .lvrow small { display: inline; }
+.radio .lvl { display: inline-flex; align-items: center; gap: 4px; border: 1px solid #cfcfcf; border-radius: 6px; padding: 2px 6px; background: #fff; font-weight: 650; font-size: 10.5px; color: var(--cl-ink); }
+.radio .lvl .car { color: #888; font-size: 7.5px; }
+.mini.dk { background: #191919; border-color: #333; color: #e6e6e6; }
+.mini.dk .mh { border-bottom-color: #2a2a2a; font-family: var(--serif); font-weight: 500; font-size: 15px; }
+.mem { display: flex; align-items: center; gap: 8px; padding: 5px 2px; border-bottom: 1px solid #262626; }
+.mem:last-child { border-bottom: 0; }
+.mem .av { width: 24px; height: 24px; border-radius: 50%; font: 700 9.5px/24px var(--sans); text-align: center; flex: none; }
+.mem .mn2 { font-weight: 600; font-size: 11px; }
+.mem .mr { font-size: 9.5px; color: #9b9b9b; }
+.addp { display: inline-flex; gap: 6px; align-items: center; background: #fff; color: #111; border-radius: 7px; padding: 6px 10px; font-weight: 650; font-size: 11px; justify-self: start; }
+.addp svg { width: 12px; height: 12px; }
+.appicon { display: grid; justify-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; color: var(--ink2); }
+.appicon svg { width: 58px; height: 58px; border-radius: 13px; box-shadow: 0 6px 16px rgba(0,0,0,.25); }
+.info2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; flex: none; }
+.ib { border-radius: 16px; padding: 15px 16px; background: var(--soft); display: flex; gap: 13px; align-items: flex-start; }
+.ib .ibi { width: 42px; height: 42px; border-radius: 12px; background: #fff; display: grid; place-items: center; flex: none; color: var(--ink); border: 1px solid var(--line); }
+.ib .ibi svg { width: 22px; height: 22px; }
+.ib h3 { margin: 0 0 4px; font-size: 15px; }
+.ib p { margin: 0; font-size: 13.2px; color: var(--ink2); line-height: 1.42; }
+.prog { margin-top: 8px; height: 7px; border-radius: 4px; background: #e2e0d9; overflow: hidden; }
+.prog i { display: block; height: 100%; width: 62%; background: var(--rec); border-radius: 4px; }
+
+/* ---------- trouble page ---------- */
+.tbl { display: grid; gap: 8px; flex: none; }
+.tr { display: grid; grid-template-columns: 40px 232px 1fr; gap: 14px; align-items: center; border: 1px solid var(--line); border-radius: 14px; padding: 11px 14px; }
+.tr .ti { width: 40px; height: 40px; border-radius: 12px; background: #fdeaea; color: var(--rec); display: grid; place-items: center; }
+.tr .ti svg { width: 21px; height: 21px; }
+.tr .tp { font-weight: 700; font-size: 14px; line-height: 1.3; }
+.tr .ts { font-size: 13.5px; color: var(--ink2); line-height: 1.4; }
+.help { margin-top: 14px; border-radius: 16px; background: var(--dark); color: #fff; padding: 18px 20px; display: flex; gap: 16px; align-items: center; flex: none; }
+.help .hi { width: 50px; height: 50px; border-radius: 50%; background: var(--rec); display: grid; place-items: center; flex: none; }
+.help .hi svg { width: 26px; height: 26px; color: #fff; }
+.help h3 { margin: 0 0 3px; font-size: 17px; }
+.help p { margin: 0; font-size: 14px; color: #cfcfd6; line-height: 1.4; }
+.help .ct { color: #fff; font-weight: 700; white-space: pre-line; }
+
+/* ---------- prompt page ---------- */
+.pbox { border: 1.5px dashed #c9c7bf; border-radius: 14px; background: #fbfaf7; padding: 14px 16px; font-family: Consolas, "Cascadia Mono", "DejaVu Sans Mono", monospace; font-size: 10px; line-height: 1.5; white-space: pre-wrap; color: #24242a; flex: none; overflow: hidden; margin-bottom: 12px; overflow-wrap: anywhere; }
+.pbox.small { font-size: 9px; }
+</style>
+</head>
+<body>
+<!-- Logo symbols copied from app/src/assets/sprite.svg.html (#lg-taskrec, #lg-icon, #lg-aia); icons drawn for this guide. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="lg-taskrec" viewBox="0 0 846 216"><g fill="none" stroke="currentColor" stroke-width="5" class="brk"><path d="M2.5,36.5V2.5H36.5"/><path d="M809.5,2.5H843.5V36.5"/><path d="M2.5,179.5V213.5H36.5"/><path d="M809.5,213.5H843.5V179.5"/></g><g fill="currentColor" fill-rule="evenodd" transform="translate(64 58)"><g transform="translate(0 0)"><path d="M0,0H76V15H45.5V100H30.5V15H0Z"/></g><g transform="translate(92 0)"><path d="M0,0H80V100H65V72A14,14 0 0 0 51,58H29A14,14 0 0 0 15,72V100H0ZM15,15V43H65V15Z"/></g><g transform="translate(188 0)"><path d="M0,0H76V15H25A10,10 0 0 0 15,25V33A10,10 0 0 0 25,43H76V100H0V85H51A10,10 0 0 0 61,75V68A10,10 0 0 0 51,58H0Z"/></g><g transform="translate(280 0)"><path d="M0,0H15V52L56,0H74L15,74.8V100H0Z"/><path d="M56,100H74L30.07,44.3L21.06,55.7Z"/></g></g><circle class="rd" cx="478.0" cy="108" r="24.0" fill="#E5121B"/><g fill="currentColor" fill-rule="evenodd" transform="translate(538 58)"><g transform="translate(0 0)"><path d="M0,0H78V58H15V100H0Z M15,15V43H63V15Z"/><path d="M34,56H52L78,100H60Z"/></g><g transform="translate(94 0)"><path d="M0,0H64V15H25A10,10 0 0 0 15,25V33A10,10 0 0 0 25,43H58V58H25A10,10 0 0 0 15,68V75A10,10 0 0 0 25,85H64V100H0Z"/></g><g transform="translate(174 0)"><path d="M0,0H70V15H25A10,10 0 0 0 15,25V75A10,10 0 0 0 25,85H70V100H0Z"/></g></g></symbol>
+<symbol id="lg-icon" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#0b0b0c"/><g color="#fff"><g fill="none" stroke="currentColor" stroke-width="16" class="brk"><path d="M86,156V86H156"/><path d="M356,86H426V156"/><path d="M86,356V426H156"/><path d="M356,426H426V356"/></g></g><circle class="rd" cx="256" cy="196" r="64" fill="#E5121B"/><g transform="translate(168.16 300) scale(0.72)"><g fill="#fff" fill-rule="evenodd" transform="translate(0 0)"><g transform="translate(0 0)"><path d="M0,0H78V58H15V100H0Z M15,15V43H63V15Z"/><path d="M34,56H52L78,100H60Z"/></g><g transform="translate(94 0)"><path d="M0,0H64V15H25A10,10 0 0 0 15,25V33A10,10 0 0 0 25,43H58V58H25A10,10 0 0 0 15,68V75A10,10 0 0 0 25,85H64V100H0Z"/></g><g transform="translate(174 0)"><path d="M0,0H70V15H25A10,10 0 0 0 15,25V75A10,10 0 0 0 25,85H70V100H0Z"/></g></g></g></symbol>
+<symbol id="lg-aia" viewBox="0 0 272 100"><g fill="currentColor" fill-rule="evenodd" transform="translate(0 0)"><g transform="translate(0 0)"><path d="M0,0H80V100H65V72A14,14 0 0 0 51,58H29A14,14 0 0 0 15,72V100H0ZM15,15V43H65V15Z"/></g><g transform="translate(96 0)"><path d="M0,0H15V18A25,25 0 0 0 65,18V0H80V18A40,40 0 0 1 0,18ZM32.5,50H47.5V100H32.5Z"/></g><g transform="translate(192 0)"><path d="M0,0H80V100H65V72A14,14 0 0 0 51,58H29A14,14 0 0 0 15,72V100H0ZM15,15V43H65V15Z"/></g></g></symbol>
+<symbol id="g-cursor" viewBox="0 0 22 30"><path d="M2 2v22l6-5.6 4.2 9.6 4.4-1.9-4.2-9.5H20.5Z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+<symbol id="g-folder" viewBox="0 0 48 48"><path d="M4 11a3 3 0 0 1 3-3h11l4 4h19a3 3 0 0 1 3 3v3H4z" fill="#e8a91d"/><path d="M4 16h40v22a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="#fbc94a"/><path d="M4 16h40v3H4z" fill="#f6b92c"/></symbol>
+<symbol id="g-zip" viewBox="0 0 48 48"><path d="M4 11a3 3 0 0 1 3-3h11l4 4h19a3 3 0 0 1 3 3v3H4z" fill="#e8a91d"/><path d="M4 16h40v22a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="#fbc94a"/><rect x="21" y="16" width="6" height="25" fill="#8a6a25"/><path d="M21 18h3v2h-3zm3 3h3v2h-3zm-3 3h3v2h-3zm3 3h3v2h-3zm-3 3h3v2h-3z" fill="#f3e2b4"/><rect x="20.5" y="32" width="7" height="6" rx="1.2" fill="#5b4517"/></symbol>
+<symbol id="g-html" viewBox="0 0 48 48"><path d="M10 4h20l10 10v30H10z" fill="#fff" stroke="#c9c9cf" stroke-width="1.5"/><path d="M30 4v10h10" fill="#eee" stroke="#c9c9cf" stroke-width="1.5" stroke-linejoin="round"/><rect x="4" y="25" width="34" height="12" rx="2.5" fill="#0b0b0c"/><circle cx="9.3" cy="31" r="2.2" fill="#E5121B"/><text x="13.2" y="34.4" font-family="Inter,Arial,sans-serif" font-size="7.6" font-weight="800" fill="#fff">HTML</text></symbol>
+<symbol id="g-pdf" viewBox="0 0 48 48"><path d="M10 4h20l10 10v30H10z" fill="#fff" stroke="#c9c9cf" stroke-width="1.5"/><path d="M30 4v10h10" fill="#eee" stroke="#c9c9cf" stroke-width="1.5" stroke-linejoin="round"/><rect x="5" y="25" width="26" height="12" rx="2.5" fill="#d6312b"/><text x="9" y="34.6" font-family="Inter,Arial,sans-serif" font-size="8.6" font-weight="800" fill="#fff">PDF</text></symbol>
+<symbol id="g-txt" viewBox="0 0 48 48"><path d="M10 4h20l10 10v30H10z" fill="#fff" stroke="#c9c9cf" stroke-width="1.5"/><path d="M30 4v10h10" fill="#eee" stroke="#c9c9cf" stroke-width="1.5" stroke-linejoin="round"/><path d="M16 20h17M16 24h17M16 28h12" stroke="#b8b8c0" stroke-width="1.6"/><rect x="5" y="31" width="25" height="11" rx="2.5" fill="#3b6fd8"/><text x="9" y="39.6" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" fill="#fff">TXT</text></symbol>
+<symbol id="g-xlsx" viewBox="0 0 48 48"><path d="M10 4h20l10 10v30H10z" fill="#fff" stroke="#c9c9cf" stroke-width="1.5"/><path d="M30 4v10h10" fill="#eee" stroke="#c9c9cf" stroke-width="1.5"/><rect x="5" y="25" width="28" height="12" rx="2.5" fill="#1f8a4c"/><text x="8.5" y="34.6" font-family="Inter,Arial,sans-serif" font-size="8.3" font-weight="800" fill="#fff">XLSX</text></symbol>
+<symbol id="g-claude" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 3.2v5.3M12 15.5v5.3M3.2 12h5.3M15.5 12h5.3M5.8 5.8l3.7 3.7M14.5 14.5l3.7 3.7M18.2 5.8l-3.7 3.7M9.5 14.5l-3.7 3.7"/></g></symbol>
+<symbol id="g-notepad" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2" fill="#3b82f6"/><rect x="6.5" y="6" width="11" height="12.5" rx="1" fill="#fff"/><path d="M8.5 9h7M8.5 12h7M8.5 15h4.5" stroke="#3b82f6" stroke-width="1.3"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></symbol>
+<symbol id="i-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5v7a3 3 0 0 1-3 3H6"/><path d="m10 11-4 4 4 4"/></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m21 11-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7"/></symbol>
+<symbol id="i-folder-o" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2h8.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 7.5 12 4l8 3.5v9L12 20l-8-3.5z"/><path d="M4 7.5 12 11l8-3.5M12 11v9"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="m12 4 2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></symbol>
+<symbol id="i-desk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6"/></symbol>
+<symbol id="i-img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/></symbol>
+<symbol id="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 13v6h14v-6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></symbol>
+<symbol id="i-laptop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M2.5 19h19l-2-4h-15z"/></symbol>
+<symbol id="i-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 20V5l8-2v17M12 9h8v11M2.5 20h19M7 8h2M7 12h2M7 16h2M15 13h2M15 16h2"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5V4a1.5 1.5 0 0 1 3 0v6m0-.5V5.5a1.5 1.5 0 0 1 3 0V13a7 7 0 0 1-7 7h-.5A6.5 6.5 0 0 1 4 15.5l-.5-3a1.5 1.5 0 0 1 2.8-1L8 14"/></symbol>
+<symbol id="i-once" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></symbol>
+<symbol id="i-apple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M3 8h18M6 6h.01M8 6h.01M10 6h.01M9 20h6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.8"/><path d="M16.5 14.2A5.5 5.5 0 0 1 21.5 20"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.2 6l2.3 1.6M17.5 16.4l2.3 1.6M2.5 13h3M18.5 11h3M4.2 18l2.3-1.6M17.5 7.6 19.8 6"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M10 9a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9V12.5M12 14.5h.01"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3M14 9l2 2"/></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></symbol>
+</svg>
+
+<!-- =============================================================== 1. CAPA -->
+<section class="page cover" id="capa">
+  <div class="cv-brk"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+  <div class="cv-in">
+    <div class="cv-kick"><i></i>Guia de instalação</div>
+    <div class="cv-logos">
+      <div class="cv-client" id="cv-client"></div>
+      <div class="cv-x">+</div>
+      <div class="cv-tr">
+        <svg class="mk" viewBox="0 0 846 216" role="img" aria-label="Task REC"><use href="#lg-taskrec"/></svg>
+        <span class="sg">uma solução <svg viewBox="0 0 272 100" aria-label="AIA"><use href="#lg-aia"/></svg> TECH</span>
+      </div>
+    </div>
+    <h1 class="cv-title">Como instalar<br>o Task REC</h1>
+    <p class="cv-sub">Na <b data-k="cliente"></b>, em 6 passos simples, com uma figura para cada um.</p>
+    <div class="cv-chips">
+      <span><svg><use href="#i-clock"/></svg>Leva uns 10 minutos</span>
+      <span><svg><use href="#i-hand"/></svg>Não precisa saber nada de tecnologia</span>
+      <span><svg><use href="#i-once"/></svg>Você faz só uma vez</span>
+    </div>
+    <div class="cv-lbl">O caminho, em 6 passos</div>
+    <div class="cv-steps">
+      <div><span class="cs-top"><b>1</b><svg><use href="#g-zip"/></svg></span>Extraia o arquivo .zip</div>
+      <div><span class="cs-top"><b>2</b><svg class="clmark"><use href="#g-claude"/></svg></span>Abra o Claude e comece uma conversa</div>
+      <div><span class="cs-top"><b>3</b><svg><use href="#g-folder"/></svg></span>Adicione a pasta Task REC</div>
+      <div><span class="cs-top"><b>4</b><svg class="wl"><use href="#i-enter"/></svg></span>Cole o texto e aperte Enter</div>
+      <div><span class="cs-top"><b>5</b><svg class="wl"><use href="#i-down"/></svg></span>Clique em Instalar como app</div>
+      <div><span class="cs-top"><b>6</b><svg viewBox="0 0 512 512" class="ap"><use href="#lg-icon"/></svg></span>Crie o administrador e pronto</div>
+    </div>
+    <div class="cv-foot"><span>Versão <span data-k="versao"></span> · preparado em <span data-k="data"></span></span><span>Task REC · AIA Tech</span></div>
+  </div>
+</section>
+
+<!-- =============================================================== 2. ANTES DE COMEÇAR -->
+<section class="page">
+  <header class="ph"><div class="ph-l"><svg class="ph-logo" viewBox="0 0 846 216"><use href="#lg-taskrec"/></svg><span class="ph-doc">Guia de instalação</span></div><div class="ph-r">Antes de começar</div></header>
+  <h1 class="big">Antes de começar</h1>
+  <p class="lede">Confira estas 4 coisas. Se faltar alguma, peça ajuda a quem cuida do Claude ou dos computadores na empresa.</p>
+  <div class="req">
+    <div class="rq"><div class="ri"><svg><use href="#i-monitor"/></svg></div><div><h3>O aplicativo do Claude no computador</h3><p>É o programa do Claude instalado, não o site aberto no navegador. Não tem? Baixe em <b>claude.ai/download</b>.</p></div></div>
+    <div class="rq"><div class="ri"><svg><use href="#i-building"/></svg></div><div><h3>Plano Team ou Enterprise</h3><p>São os planos do Claude para empresas. Não sabe qual é o seu? Pergunte a quem contratou o Claude.</p></div></div>
+    <div class="rq"><div class="ri"><svg><use href="#i-laptop"/></svg></div><div><h3>Windows 10 ou 11 (ou Mac)</h3><p>Faça a instalação num computador. Pelo celular não dá.</p></div></div>
+    <div class="rq"><div class="ri"><svg><use href="#i-wifi"/></svg></div><div><h3>Internet funcionando</h3><p>O Claude e o Task REC precisam de internet para trabalhar.</p></div></div>
+  </div>
+  <h2 class="sec">O que você recebeu</h2>
+  <div class="pack">
+    <div class="zipcard">
+      <svg class="z"><use href="#g-zip"/></svg>
+      <div class="zn" data-k="zip"></div>
+      <div class="arr"><svg><use href="#i-down"/></svg>depois de extrair (passo 1)</div>
+    </div>
+    <div class="inside">
+      <div class="hd"><svg><use href="#g-folder"/></svg>Pasta “Task REC”</div>
+      <div class="fi"><svg><use href="#g-html"/></svg><div><div class="fn">task-rec.html</div><div class="fd">O próprio Task REC, já com o nome e a logo da sua empresa. <b>Não abra e não mude nada nele</b> — o Claude cuida disso.</div></div></div>
+      <div class="fi"><svg><use href="#g-pdf"/></svg><div><div class="fn">COMO INSTALAR.pdf</div><div class="fd">Este guia que você está lendo.</div></div></div>
+      <div class="fi"><svg><use href="#g-txt"/></svg><div><div class="fn">PROMPT DE INSTALAÇÃO.txt</div><div class="fd">O texto que você vai copiar e colar no Claude, no passo 4.</div></div></div>
+    </div>
+  </div>
+  <h2 class="sec">Como funciona, em poucas palavras</h2>
+  <div class="flow">
+    <div class="fl"><div class="fli"><svg><use href="#g-folder"/></svg></div><div><b>Você</b> entrega a pasta ao Claude e cola um texto pronto.</div></div>
+    <svg class="fla" viewBox="0 0 40 30"><path d="M3 15h30M24 6l10 9-10 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="fl"><div class="fli"><svg class="clmark"><use href="#g-claude"/></svg></div><div><b>O Claude</b> coloca o Task REC na conta da sua empresa.</div></div>
+    <svg class="fla" viewBox="0 0 40 30"><path d="M3 15h30M24 6l10 9-10 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="fl"><div class="fli dk"><svg viewBox="0 0 512 512"><use href="#lg-icon"/></svg></div><div><b>Você</b> instala como app e já começa a usar.</div></div>
+  </div>
+  <div class="who">
+    <div class="note"><svg><use href="#i-users"/></svg><div><span class="lbl">Quem deve instalar</span>A pessoa que vai cuidar do Task REC na empresa: ela vira a <b>administradora</b>. Os colegas <b>não</b> repetem estes passos — no final, você compartilha o Task REC com eles.</div></div>
+  </div>
+  <footer class="pf"><span>Como instalar o Task REC · <span data-k="cliente"></span></span><span class="sig">uma solução <svg viewBox="0 0 272 100"><use href="#lg-aia"/></svg> TECH</span><span class="pn"></span></footer>
+</section>
+
+<!-- =============================================================== PASSO 1 -->
+<section class="page">
+  <header class="ph"><div class="ph-l"><svg class="ph-logo" viewBox="0 0 846 216"><use href="#lg-taskrec"/></svg><span class="ph-doc">Guia de instalação</span></div><div class="ph-r">Passo 1 de 6 <span class="dots" data-step="1"></span></div></header>
+  <div class="sh"><div class="sn">1</div><div><h1>Extraia o arquivo .zip</h1><p>O arquivo chega “fechado”, como um pacote. Vamos abrir o pacote e tirar a pasta de dentro.</p></div></div>
+  <div class="stage">
+    <div class="win" style="left:18px;top:18px;width:470px;height:300px">
+      <div class="tb"><svg class="ic"><use href="#g-folder"/></svg><span class="t">Downloads</span><span class="wc"><i class="mn"></i><i class="mx"></i><i class="cl"></i></span></div>
+      <div class="addr"><span class="nv">‹›</span><div class="ab">Este Computador › Downloads</div><div class="sb"><svg><use href="#i-search"/></svg>Pesquisar</div></div>
+      <div class="exp">
+        <div class="pane">
+          <div><svg><use href="#i-home"/></svg>Início</div>
+          <div><svg><use href="#i-desk"/></svg>Área de Trabalho</div>
+          <div class="on"><svg><use href="#i-down"/></svg>Downloads</div>
+          <div><svg><use href="#i-doc"/></svg>Documentos</div>
+          <div><svg><use href="#i-img"/></svg>Imagens</div>
+        </div>
+        <div class="files">
+          <div class="fh" style="grid-template-columns:1fr 56px"><span>Nome</span><span>Data</span></div>
+          <div class="fr sel" id="s1-zip" style="grid-template-columns:1fr 56px"><span class="nm"><svg><use href="#g-zip"/></svg><span data-k="zip"></span></span><span class="d">hoje</span></div>
+          <div class="fr" style="grid-template-columns:1fr 56px"><span class="nm"><svg><use href="#g-pdf"/></svg><span>COMO INSTALAR.pdf</span></span><span class="d">hoje</span></div>
+          <div class="fr" style="grid-template-columns:1fr 56px"><span class="nm"><svg><use href="#g-xlsx"/></svg><span>Planilha de clientes.xlsx</span></span><span class="d">ontem</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="co" data-at="#s1-zip" data-side="right" data-gap="16">1</div>
+    <div class="ctx" style="left:262px;top:150px;width:176px">
+      <div><svg><use href="#i-open"/></svg>Abrir</div>
+      <div class="hl ring" id="s1-extract" style="border-radius:5px"><svg><use href="#g-zip"/></svg>Extrair tudo…</div>
+      <div><svg><use href="#i-share"/></svg>Compartilhar</div>
+      <hr>
+      <div><svg><use href="#i-copy"/></svg>Copiar</div>
+      <div><svg><use href="#i-trash"/></svg>Excluir</div>
+    </div>
+    <div class="co" data-at="#s1-extract" data-side="right" data-gap="14">2</div>
+    <svg class="cur" data-at="#s1-extract" data-fx="0.86" data-fy="0.62"><use href="#g-cursor"/></svg>
+    <div class="dlg" style="left:396px;top:262px;width:270px">
+      <div class="db">
+        <h4>Extrair Pastas Compactadas</h4>
+        <div style="color:#555">Extrair os arquivos para:</div>
+        <div class="fld">C:\Users\voce\Downloads\Task REC - …</div>
+      </div>
+      <div class="bt"><span class="wbtn pri ring" id="s1-ok">Extrair</span><span class="wbtn">Cancelar</span></div>
+    </div>
+    <div class="co" data-at="#s1-ok" data-side="left" data-gap="14">3</div>
+    <svg class="cur" data-at="#s1-ok" data-fx="0.8" data-fy="0.75"><use href="#g-cursor"/></svg>
+    <div class="res" style="left:18px;top:340px;width:356px">
+      <svg class="big"><use href="#g-folder"/></svg>
+      <div><div class="t1">Pronto! Abre uma janela com a pasta:</div><div class="t2">Task REC <svg><use href="#i-check"/></svg></div><div class="t1">É ela que você vai usar nos próximos passos.</div></div>
+    </div>
+  </div>
+  <ol class="do">
+    <li><span class="n">1</span><div>Ache o arquivo <em data-k="zip"></em> — normalmente ele fica na pasta <b>Downloads</b>. Clique nele com o <b>botão direito</b> do mouse.</div></li>
+    <li><span class="n">2</span><div>No menu que aparece, clique em <b>Extrair tudo…</b></div></li>
+    <li><span class="n">3</span><div>Na janela seguinte, clique em <b>Extrair</b>.</div></li>
+  </ol>
+  <div class="check"><span class="cc"><svg><use href="#i-check"/></svg></span><div><b>Deu certo quando</b> você vê a pasta <b>Task REC</b>, com 3 arquivos dentro.</div></div>
+  <div class="boxes">
+    <div class="tip"><svg><use href="#i-bulb"/></svg><div><span class="lbl">Dica</span>Recebeu pelo WhatsApp? Abra a conversa no computador e clique no arquivo para baixar. Não mude o nome da pasta nem dos arquivos.</div></div>
+    <div class="mac"><svg><use href="#i-apple"/></svg><div><span class="lbl">No Mac</span>É só dar dois cliques no arquivo .zip. A pasta Task REC aparece do lado dele.</div></div>
+  </div>
+  <footer class="pf"><span>Como instalar o Task REC · <span data-k="cliente"></span></span><span class="sig">uma solução <svg viewBox="0 0 272 100"><use href="#lg-aia"/></svg> TECH</span><span class="pn"></span></footer>
+</section>
+
+<!-- =============================================================== PASSO 2 -->
+<section class="page">
+  <header class="ph"><div class="ph-l"><svg class="ph-logo" viewBox="0 0 846 216"><use href="#lg-taskrec"/></svg><span class="ph-doc">Guia de instalação</span></div><div class="ph-r">Passo 2 de 6 <span class="dots" data-step="2"></span></div></header>
+  <div class="sh"><div class="sn">2</div><div><h1>Abra o Claude e comece uma conversa</h1><p>Use o aplicativo do Claude que fica instalado no computador.</p></div></div>
+  <div class="stage">
+    <div class="start" style="left:18px;top:52px;width:232px">
+      <div class="sbox"><svg><use href="#i-search"/></svg>claude<span class="caret"></span></div>
+      <div class="best">Melhor correspondência</div>
+      <div class="bres">
+        <svg class="big clmark"><use href="#g-claude"/></svg>
+        <div class="n1">Claude</div>
+        <div class="n2">Aplicativo</div>
+        <span class="wbtn pri ring" id="s2-open">Abrir</span>
+      </div>
+    </div>
+    <div class="co" data-at="#s2-open" data-side="right" data-gap="14">1</div>
+    <svg class="cur" data-at="#s2-open" data-fx="0.8" data-fy="0.75"><use href="#g-cursor"/></svg>
+    <svg class="arrow" style="left:254px;top:212px" width="40" height="30" viewBox="0 0 40 30"><path d="M3 15h30M24 6l10 9-10 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="win clw" style="left:296px;top:18px;width:370px;height:434px">
+      <div class="tb"><svg class="ic clmark"><use href="#g-claude"/></svg><span class="t">Claude</span><span class="wc"><i class="mn"></i><i class="mx"></i><i class="cl"></i></span></div>
+      <div class="clbody">
+        <div class="clside">
+          <div class="it new ring" id="s2-new"><span class="pl"><svg><use href="#i-plus"/></svg></span>Nova conversa</div>
+          <div class="it"><svg><use href="#i-chat"/></svg>Conversas</div>
+          <div class="it"><svg><use href="#i-box"/></svg>Projetos</div>
+          <div class="it"><svg><use href="#i-grid"/></svg>Artefatos</div>
+          <div class="cap">Recentes</div>
+          <div class="bar" style="width:80%"></div><div class="bar" style="width:62%"></div><div class="bar" style="width:72%"></div>
+        </div>
+        <div class="clmain">
+          <div class="greet"><svg class="clmark"><use href="#g-claude"/></svg>Boa tarde!</div>
+          <div class="comp" style="margin-bottom:48px">
+            <div class="ph2">Como posso ajudar você hoje?</div>
+            <div class="row"><span class="lft"><span class="cbtn"><svg><use href="#i-plus"/></svg></span></span><span class="send"><svg><use href="#i-up"/></svg></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="co" data-at="#s2-new" data-side="right" data-gap="14">2</div>
+    <svg class="cur" data-at="#s2-new" data-fx="0.8" data-fy="0.72"><use href="#g-cursor"/></svg>
+  </div>
+  <ol class="do">
+    <li><span class="n">1</span><div>Abra o <b>Claude</b>: procure “claude” no menu Iniciar e clique em <b>Abrir</b> (ou dê dois cliques no ícone do Claude na Área de Trabalho). Se pedir, entre com a <b>conta da empresa</b>.</div></li>
+    <li><span class="n">2</span><div>Clique em <b>Nova conversa</b>. Pode ser qualquer conversa nova — não precisa ser dentro de um projeto.</div></li>
+  </ol>
+  <div class="check"><span class="cc"><svg><use href="#i-check"/></svg></span><div><b>Deu certo quando</b> aparece a caixa de mensagem vazia: “Como posso ajudar você hoje?”</div></div>
+  <div class="boxes">
+    <div class="tip"><svg><use href="#i-bulb"/></svg><div><span class="lbl">Importante</span>Use o <b>aplicativo</b> do Claude, não o site no navegador. É no aplicativo que dá para adicionar a pasta e instalar o Task REC. Não tem? Baixe em <b>claude.ai/download</b>.</div></div>
+    <div class="mac"><svg><use href="#i-apple"/></svg><div><span class="lbl">No Mac</span>Abra o Claude pela pasta Aplicativos ou pelo Launchpad.</div></div>
+  </div>
+  <footer class="pf"><span>Como instalar o Task REC · <span data-k="cliente"></span></span><span class="sig">uma solução <svg viewBox="0 0 272 100"><use href="#lg-aia"/></svg> TECH</span><span class="pn"></span></footer>
+</section>
+
+<!-- =============================================================== PASSO 3 -->
+<section class="page">
+  <header class="ph"><div class="ph-l"><svg class="ph-logo" viewBox="0 0 846 216"><use href="#lg-taskrec"/></svg><span class="ph-doc">Guia de instalação</span></div><div class="ph-r">Passo 3 de 6 <span class="dots" data-step="3"></span></div></header>
+  <div class="sh"><div class="sn">3</div><div><h1>Adicione a pasta “Task REC” à conversa</h1><p>Assim o Claude consegue ver os arquivos que a AIA Tech preparou para vocês.</p></div></div>
+  <div class="stage">
+    <div class="win clw" style="left:18px;top:18px;width:372px;height:434px">
+      <div class="tb"><svg class="ic clmark"><use href="#g-claude"/></svg><span class="t">Claude</span><span class="wc"><i class="mn"></i><i class="mx"></i><i class="cl"></i></span></div>
+      <div class="clbody">
+        <div class="clmain" style="padding:16px 18px">
+          <div class="greet" style="margin-top:24px;margin-bottom:auto;opacity:.5"><svg class="clmark"><use href="#g-claude"/></svg>Boa tarde!</div>
+          <div class="ctx" style="left:18px;top:178px;width:190px;position:absolute">
+            <div><svg><use href="#i-clip"/></svg>Adicionar arquivos</div>
+            <div class="hl ring" id="s3-folder" style="border-radius:5px"><svg><use href="#i-folder-o"/></svg>Adicionar pasta</div>
+            <div><svg><use href="#i-grid"/></svg>Mais opções</div>
+          </div>
+          <div class="comp" style="margin-bottom:12px">
+            <div class="ph2">Como posso ajudar você hoje?</div>
+            <div class="row"><span class="lft"><span class="cbtn ring" id="s3-plus" style="border-radius:8px"><svg><use href="#i-plus"/></svg></span></span><span class="send"><svg><use href="#i-up"/></svg></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="co" data-at="#s3-plus" data-side="right" data-gap="14">1</div>
+    <div class="co" data-at="#s3-folder" data-side="right" data-gap="14">2</div>
+    <svg class="cur" data-at="#s3-folder" data-fx="0.88" data-fy="0.6"><use href="#g-cursor"/></svg>
+    <div class="dlg" style="left:404px;top:30px;width:262px">
+      <div class="tb" style="background:#fff"><span class="t" style="font-weight:600">Selecionar pasta</span><span class="wc"><i class="cl"></i></span></div>
+      <div class="db" style="gap:6px">
+        <div class="fld" style="background:#fafafa">Downloads › Task REC - …</div>
+        <div class="fr sel ring" id="s3-pick" style="grid-template-columns:1fr;border-radius:5px;margin-top:4px"><span class="nm" style="font-size:13px;font-weight:600"><svg style="width:22px;height:22px"><use href="#g-folder"/></svg><span>Task REC</span></span></div>
+        <div style="height:58px"></div>
+        <div style="display:flex;align-items:center;gap:8px"><span style="color:#555">Pasta:</span><div class="fld" style="flex:1">Task REC</div></div>
+      </div>
+      <div class="bt"><span class="wbtn pri ring" id="s3-ok">Selecionar pasta</span><span class="wbtn">Cancelar</span></div>
+    </div>
+    <div class="co" data-at="#s3-pick" data-side="tr">3</div>
+    <div class="co" data-at="#s3-ok" data-side="left" data-gap="12">4</div>
+    <svg class="cur" data-at="#s3-ok" data-fx="0.82" data-fy="0.78"><use href="#g-cursor"/></svg>
+    <div class="res" style="left:404px;top:340px;width:262px;padding:12px 14px">
+      <div><div class="t1">Pronto! A pasta aparece na conversa:</div><div style="margin-top:7px;display:flex;align-items:center;gap:8px"><span class="fchip"><svg><use href="#g-folder"/></svg>Task REC</span><svg style="width:18px;height:18px" class="ok"><use href="#i-check"/></svg></div></div>
+    </div>
+  </div>
+  <ol class="do">
+    <li><span class="n">1</span><div>Na caixa de mensagem, clique no botão <b>+</b>.</div></li>
+    <li><span class="n">2</span><div>Escolha <b>Adicionar pasta</b>.</div></li>
+    <li><span class="n">3</span><div>Ache a pasta <b>Task REC</b> que você extraiu no passo 1 e clique nela <b>uma vez</b>.</div></li>
+    <li><span class="n">4</span><div>Clique em <b>Selecionar pasta</b>. Se o Claude perguntar se pode usar a pasta, clique em <b>Permitir</b>.</div></li>
+  </ol>
+  <div class="check"><span class="cc"><svg><use href="#i-check"/></svg></span><div><b>Deu certo quando</b> a pasta <b>Task REC</b> aparece na caixa de mensagem.</div></div>
+  <div class="boxes">
+    <div class="tip"><svg><use href="#i-bulb"/></svg><div><span class="lbl">O nome pode mudar um pouco</span>Dependendo da versão do Claude, a opção pode se chamar “Adicionar pasta”, “Escolher pasta” ou “Trabalhar em uma pasta”. Todas servem.</div></div>
+  </div>
+  <footer class="pf"><span>Como instalar o Task REC · <span data-k="cliente"></span></span><span class="sig">uma solução <svg viewBox="0 0 272 100"><use href="#lg-aia"/></svg> TECH</span><span class="pn"></span></footer>
+</section>
+
+<!-- =============================================================== PASSO 4 -->
+<section class="page">
+  <header class="ph"><div class="ph-l"><svg class="ph-logo" viewBox="0 0 846 216"><use href="#lg-taskrec"/></svg><span class="ph-doc">Guia de instalação</span></div><div class="ph-r">Passo 4 de 6 <span class="dots" data-step="4"></span></div></header>
+  <div class="sh"><div class="sn">4</div><div><h1>Copie o texto, cole e aperte Enter</h1><p>O texto explica ao Claude o que ele deve fazer. Você não precisa escrever nada.</p></div></div>
+  <div class="stage" style="height:446px">
+    <div class="win" style="left:18px;top:18px;width:318px;height:262px">
+      <div class="tb"><svg class="ic"><use href="#g-notepad"/></svg><span class="t">PROMPT DE INSTALAÇÃO.txt – Bloco de Notas</span><span class="wc"><i class="mn"></i><i class="cl"></i></span></div>
+      <div class="npm"><span>Arquivo</span><span>Editar</span><span>Exibir</span></div>
+      <div class="npt"><span>Olá, Claude! Quero instalar o Task REC na</span>
+<span>conta do Claude da nossa empresa,</span>
+<span data-k="cliente"></span><span>.</span>
+<span> </span>
+<span>O Task REC é um aplicativo feito pela AIA</span>
+<span>Tech para a nossa equipe gravar e repetir</span>
+<span>tarefas de sites e sistemas da internet…</span></div>
+    </div>
+    <div class="keys" id="s4-k1" style="left:24px;top:300px"><span class="kc">Ctrl</span><span class="pl">+</span><span class="kc">A</span><span class="kl"><b>seleciona</b>tudo</span></div>
+    <div class="keys" id="s4-k2" style="left:24px;top:372px"><span class="kc">Ctrl</span><span class="pl">+</span><span class="kc">C</span><span class="kl"><b>copia</b>o texto</span></div>
+    <div class="co" style="left:262px;top:309px">1</div>
+    <div class="co" style="left:262px;top:381px">2</div>
+    <svg class="arrow" style="left:338px;top:136px" width="36" height="30" viewBox="0 0 40 30"><path d="M3 15h30M24 6l10 9-10 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="win clw" style="left:376px;top:18px;width:290px;height:262px">
+      <div class="tb"><svg class="ic clmark"><use href="#g-claude"/></svg><span class="t">Claude</span><span class="wc"><i class="mn"></i><i class="cl"></i></span></div>
+      <div class="clbody">
+        <div class="clmain" style="padding:12px">
+          <div class="comp" style="margin-top:auto">
+            <span class="fchip"><svg><use href="#g-folder"/></svg>Task REC</span>
+            <div class="pasted">Olá, Claude! Quero instalar o Task REC na conta do Claude da nossa empresa, <span data-k="cliente"></span>. O Task REC é um aplicativo feito pela AIA Tech para a nossa equipe gravar e repetir tarefas…</div>
+            <div class="row"><span class="lft"><span class="cbtn"><svg><use href="#i-plus"/></svg></span></span><span class="send"><svg><use href="#i-up"/></svg></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="keys" style="left:384px;top:300px"><span class="kc">Ctrl</span><span class="pl">+</span><span class="kc">V</span><span class="kl"><b>cola</b>no Claude</span></div>
+    <div class="keys" style="left:384px;top:372px"><span class="kc wide hot">Enter <svg><use href="#i-enter"/></svg></span><span class="kl"><b>envia</b>a mensagem</span></div>
+    <div class="co" style="left:622px;top:309px">3</div>
+    <div class="co" style="left:622px;top:381px">4</div>
+  </div>
+  <ol class="do">
+    <li><span class="n">1</span><div>Abra a pasta <b>Task REC</b> e dê dois cliques em <b>PROMPT DE INSTALAÇÃO.txt</b> (abre no Bloco de Notas). Aperte <span class="kk">Ctrl</span> + <span class="kk">A</span> para selecionar tudo.</div></li>
+    <li><span class="n">2</span><div>Aperte <span class="kk">Ctrl</span> + <span class="kk">C</span> para copiar.</div></li>
+    <li><span class="n">3</span><div>Volte ao Claude, clique na caixa de mensagem e aperte <span class="kk">Ctrl</span> + <span class="kk">V</span> para colar.</div></li>
+    <li><span class="n">4</span><div>Aperte <span class="kk">Enter</span> e <b>espere de 1 a 3 minutos</b>: o Claude trabalha sozinho. Se ele pedir licença para alguma coisa, clique em <b>Permitir</b>.</div></li>
+  </ol>
+  <div class="check"><span class="cc"><svg><use href="#i-check"/></svg></span><div><b>Deu certo quando</b> o Claude responde com um <b>link para o Task REC</b>.</div></div>
+  <div class="boxes">
+    <div class="tip"><svg><use href="#i-bulb"/></svg><div><span class="lbl">Dica</span>O mesmo texto está na <b>última página</b> deste guia. Não mude nada nele.</div></div>
+    <div class="mac"><svg><use href="#i-apple"/></svg><div><span class="lbl">No Mac</span>Use <span class="kk">Cmd</span> no lugar de <span class="kk">Ctrl</span>. O arquivo abre no TextEdit.</div></div>
+  </div>
+  <footer class="pf"><span>Como instalar o Task REC · <span data-k="cliente"></span></span><span class="sig">uma solução <svg viewBox="0 0 272 100"><use href="#lg-aia"/></svg> TECH</span><span class="pn"></span></footer>
+</section>
+
+<!-- =============================================================== PASSO 5 -->
+<section class="page">
+  <header class="ph"><div class="ph-l"><svg class="ph-logo" viewBox="0 0 846 216"><use href="#lg-taskrec"/></svg><span class="ph-doc">Guia de instalação</span></div><div class="ph-r">Passo 5 de 6 <span class="dots" data-step="5"></span></div></header>
+  <div class="sh"><div class="sn">5</div><div><h1>Clique em “Instalar como app”</h1><p>Quando o Claude terminar, ele responde com um link para o Task REC.</p></div></div>
+  <div class="stage">
+    <div class="win clw" style="left:18px;top:18px;width:300px;height:434px">
+      <div class="tb"><svg class="ic clmark"><use href="#g-claude"/></svg><span class="t">Claude</span><span class="wc"><i class="mn"></i><i class="cl"></i></span></div>
+      <div class="clbody">
+        <div class="clmain" style="padding:14px">
+          <div class="bub-me">Olá, Claude! Quero instalar o Task REC na conta do Claude da nossa empresa…</div>
+          <div class="bub-ai"><svg class="clmark"><use href="#g-claude"/></svg><div>Pronto! Publiquei o Task REC na conta da <b data-k="cliente"></b>.
+            <div class="art ring" id="s5-link"><svg class="ai"><use href="#lg-icon"/></svg><div><div class="a1">Task REC</div><div class="a2">Artefato</div></div><span class="open">Abrir</span></div>
+            Abra o link aqui no aplicativo do Claude e clique no botão <b>Instalar como app</b>.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="co" data-at="#s5-link" data-side="tr">1</div>
+    <svg class="cur" data-at="#s5-link" data-fx="0.6" data-fy="0.62"><use href="#g-cursor"/></svg>
+    <div class="win trw dark" style="left:340px;top:18px;width:326px;height:262px">
+      <div class="tb"><svg class="ic"><use href="#lg-icon"/></svg><span class="t">Task REC</span><span class="wc"><i class="mn"></i><i class="cl"></i></span></div>
+      <div class="tr-head"><span class="tr-slot">+ Logo da empresa</span><span class="tr-logo"><svg class="mk" viewBox="0 0 846 216"><use href="#lg-taskrec"/></svg><span class="sg">uma solução <svg viewBox="0 0 272 100"><use href="#lg-aia"/></svg> TECH</span></span></div>
+      <div class="tr-banner">
+        <div class="bt1"><svg><use href="#i-monitor"/></svg><span>Para gravar e executar tarefas, abra o Task REC instalado no computador.</span></div>
+        <span class="trbtn ring" id="s5-install"><svg><use href="#i-down"/></svg>Instalar como app</span>
+      </div>
+      <div class="tr-ghost"><div></div><div></div><div></div></div>
+    </div>
+    <div class="co" data-at="#s5-install" data-side="right" data-gap="14">2</div>
+    <svg class="cur" data-at="#s5-install" data-fx="0.8" data-fy="0.75"><use href="#g-cursor"/></svg>
+    <div class="dlg" style="left:340px;top:304px;width:326px">
+      <div class="db"><h4>Instalar o Task REC?</h4><div style="color:#555">Ele ganha um ícone próprio.</div></div>
+      <div class="bt"><span class="wbtn">Cancelar</span><span class="wbtn pri ring" id="s5-ok">Instalar</span></div>
+    </div>
+    <div class="co" data-at="#s5-ok" data-side="top" data-gap="16">3</div>
+    <svg class="cur" data-at="#s5-ok" data-fx="0.7" data-fy="0.75"><use href="#g-cursor"/></svg>
+  </div>
+  <ol class="do">
+    <li><span class="n">1</span><div>Na resposta do Claude, clique no link do <b>Task REC</b>. Ele abre ali mesmo, dentro do Claude.</div></li>
+    <li><span class="n">2</span><div>Clique no botão branco <b>Instalar como app</b>.</div></li>
+    <li><span class="n">3</span><div>Se aparecer uma confirmação, clique em <b>Instalar</b>.</div></li>
+  </ol>
+  <div class="check"><span class="cc"><svg><use href="#i-check"/></svg></span><div><b>Deu certo quando</b> o Task REC abre na própria janela, com o ícone <svg viewBox="0 0 512 512" style="display:inline;width:18px;height:18px;vertical-align:-4px;border-radius:4px"><use href="#lg-icon"/></svg> na barra de tarefas.</div></div>
+  <div class="boxes">
+    <div class="tip"><svg><use href="#i-bulb"/></svg><div><span class="lbl">Não apareceu o botão?</span>Confira se você abriu o link <b>dentro do aplicativo do Claude</b> no computador (não no navegador nem no celular). Se aparecer “Abrir o app”, é porque já está instalado: clique nele.</div></div>
+  </div>
+  <footer class="pf"><span>Como instalar o Task REC · <span data-k="cliente"></span></span><span class="sig">uma solução <svg viewBox="0 0 272 100"><use href="#lg-aia"/></svg> TECH</span><span class="pn"></span></footer>
+</section>
+
+<!-- =============================================================== PASSO 6 -->
+<section class="page">
+  <header class="ph"><div class="ph-l"><svg class="ph-logo" viewBox="0 0 846 216"><use href="#lg-taskrec"/></svg><span class="ph-doc">Guia de instalação</span></div><div class="ph-r">Passo 6 de 6 <span class="dots" data-step="6"></span></div></header>
+  <div class="sh"><div class="sn">6</div><div><h1>Abra o Task REC e crie o administrador</h1><p>Na primeira vez, o Task REC pede só alguns dados seus. É rapidinho.</p></div></div>
+  <div class="stage">
+    <div class="win trw dark" style="left:18px;top:18px;width:648px;height:434px">
+      <div class="tb"><svg class="ic"><use href="#lg-icon"/></svg><span class="t">Task REC</span><span class="wc"><i class="mn"></i><i class="mx"></i><i class="cl"></i></span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;padding:12px 0 0">
+        <span class="tr-logo" style="margin-bottom:10px"><svg class="mk" viewBox="0 0 846 216" style="height:24px"><use href="#lg-taskrec"/></svg><span class="sg">uma solução <svg viewBox="0 0 272 100"><use href="#lg-aia"/></svg> TECH</span></span>
+        <div class="tr-card" style="width:440px;padding:14px 18px 16px">
+          <h3>Vamos começar</h3>
+          <p class="le">Primeiro, vamos cadastrar a sua empresa e você, que vai ser o administrador do Task REC. Leva um minuto.</p>
+          <div class="tr-grid">
+            <label class="tr-f">Nome da empresa<span class="tr-in v" id="s6-co" data-k="cliente"></span></label>
+            <label class="tr-f">Seu nome<span class="tr-in ring" id="s6-name" style="outline-offset:1px">Ex.: Rebeca Souza</span></label>
+            <label class="tr-f">Usuário<span class="tr-in">Ex.: rebeca</span></label>
+            <label class="tr-f">Departamento<span class="tr-in">Ex.: Contábil</span></label>
+            <label class="tr-f">Senha<span class="tr-in ring" id="s6-pw" style="outline-offset:1px"></span></label>
+            <label class="tr-f">Repita a senha<span class="tr-in"></span></label>
+          </div>
+          <div class="tr-wide"><span class="trbtn ring" id="s6-ok" style="width:100%;justify-content:center">Criar e entrar</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="co" data-at="#s6-co" data-side="left" data-gap="34">1</div>
+    <div class="co" data-at="#s6-name" data-side="right" data-gap="34">2</div>
+    <div class="co" data-at="#s6-pw" data-side="left" data-gap="34">3</div>
+    <div class="co" data-at="#s6-ok" data-side="right" data-gap="34">4</div>
+    <svg class="cur" data-at="#s6-ok" data-fx="0.62" data-fy="0.75"><use href="#g-cursor"/></svg>
+  </div>
+  <ol class="do">
+    <li><span class="n">1</span><div>Abra o <b>Task REC</b> pelo ícone (menu Iniciar ou Área de Trabalho). Se ele pedir permissão para usar o computador, clique em <b>Permitir</b> — é isso que deixa o Task REC abrir sites e salvar arquivos nas pastas. O <b>nome da empresa</b> já vem preenchido.</div></li>
+    <li><span class="n">2</span><div>Escreva <b>o seu nome</b>. O usuário é sugerido sozinho (pode trocar). Diga o seu departamento.</div></li>
+    <li><span class="n">3</span><div>Crie uma <b>senha</b> e repita. Uma frase curta que só você saiba é ótima.</div></li>
+    <li><span class="n">4</span><div>Clique em <b>Criar e entrar</b>.</div></li>
+  </ol>
+  <div class="check"><span class="cc"><svg><use href="#i-check"/></svg></span><div><b>Deu certo quando</b> aparece a tela <b>Áreas</b> do Task REC. Pronto, está instalado!</div></div>
+  <div class="boxes">
+    <div class="tip"><svg><use href="#i-key"/></svg><div><span class="lbl">Guarde bem</span>Anote seu usuário e senha num lugar seguro. Você é o <b>administrador</b>: é quem cadastra a equipe e cuida das configurações.</div></div>
+  </div>
+  <footer class="pf"><span>Como instalar o Task REC · <span data-k="cliente"></span></span><span class="sig">uma solução <svg viewBox="0 0 272 100"><use href="#lg-aia"/></svg> TECH</span><span class="pn"></span></footer>
+</section>
+
+<!-- =============================================================== EQUIPE -->
+<section class="page">
+  <header class="ph"><div class="ph-l"><svg class="ph-logo" viewBox="0 0 846 216"><use href="#lg-taskrec"/></svg><span class="ph-doc">Guia de instalação</span></div><div class="ph-r">Depois da instalação</div></header>
+  <h1 class="big">Pronto! Agora, a sua equipe</h1>
+  <p class="lede">Os colegas não precisam repetir a instalação. São 3 passos rápidos, e você faz o primeiro e o segundo.</p>
+  <div class="tcols">
+    <div class="tcol">
+      <div class="tv">
+        <div class="mini">
+          <div class="mh">Compartilhar “Task REC”</div>
+          <div class="mb">
+            <div class="radio"><i></i><div>Só eu</div></div>
+            <div class="radio on ring" style="outline-offset:1px"><i></i><div>Toda a organização<span class="lvrow"><small>Acesso:</small><b class="lvl">Pode usar<span class="car">▼</span></b></span></div></div>
+          </div>
+          <div class="mf"><span>Compartilhar</span></div>
+        </div>
+      </div>
+      <div class="tt"><h3><b>1</b>Compartilhe</h3>No Claude, abra o Task REC e clique em <b>Compartilhar</b>. Escolha a sua <b>organização</b> (ou só as pessoas da equipe) com o acesso <b>Pode usar</b>.</div>
+    </div>
+    <div class="tcol">
+      <div class="tv">
+        <div class="mini dk">
+          <div class="mh">Equipe</div>
+          <div class="mb">
+            <div class="mem"><span class="av" style="background:#4a2a2b;color:#ffb3b6">RS</span><div><div class="mn2">Rebeca Souza</div><div class="mr">Administradora</div></div></div>
+            <div class="mem"><span class="av" style="background:#22344a;color:#a9cdf5">CL</span><div><div class="mn2">Carlos Lima</div><div class="mr">Membro · Fiscal</div></div></div>
+            <span class="addp ring" style="outline-offset:2px"><svg><use href="#i-plus"/></svg>Adicionar pessoa</span>
+          </div>
+        </div>
+      </div>
+      <div class="tt"><h3><b>2</b>Cadastre a equipe</h3>No Task REC, clique no seu nome (canto de cima) › <b>Equipe</b> › <b>Adicionar pessoa</b>. Dê a cada um um usuário e uma senha provisória.</div>
+    </div>
+    <div class="tcol">
+      <div class="tv" style="flex-direction:column;gap:16px">
+        <span class="trbtn ring" style="box-shadow:0 8px 20px rgba(0,0,0,.18);border:1px solid #ddd"><svg><use href="#i-down"/></svg>Instalar como app</span>
+        <div class="appicon"><svg viewBox="0 0 512 512"><use href="#lg-icon"/></svg>Task REC</div>
+      </div>
+      <div class="tt"><h3><b>3</b>Cada colega instala</h3>Cada pessoa abre o link do Task REC <b>no aplicativo do Claude</b> do computador dela, clica em <b>Instalar como app</b> e entra com o usuário dela.</div>
+    </div>
+  </div>
+  <div class="boxes">
+    <div class="tip"><svg><use href="#i-users"/></svg><div><span class="lbl">Importante: “Pode usar”, não “Pode ver”</span>Escolha o acesso que deixa as pessoas <b>usar e salvar</b> (em inglês, <i>Contributor</i>). Com <b>Pode ver</b> (<i>Viewer</i>), o colega abre o Task REC, mas <b>não consegue salvar nada</b>, nem criar a própria senha. O nome pode mudar um pouco conforme a versão do Claude.</div></div>
+  </div>
+  <div class="info2">
+    <div class="ib"><div class="ibi"><svg><use href="#i-gear"/></svg></div><div><h3>Primeira vez em cada computador</h3><p>O Task REC mostra <b>“Preparando este computador”</b>. Clique no botão e espere a barra encher — ele instala sozinho o que precisa.</p><div class="prog"><i></i></div></div></div>
+    <div class="ib"><div class="ibi"><svg><use href="#i-refresh"/></svg></div><div><h3>Quando chegar uma versão nova</h3><p>A AIA Tech manda um arquivo novo. Repita os passos 1 a 4: o Claude <b>atualiza o mesmo Task REC</b>, e ninguém perde tarefas nem histórico.</p></div></div>
+    <div class="ib"><div class="ibi"><svg><use href="#i-shield"/></svg></div><div><h3>Onde ficam os dados</h3><p>Tarefas, equipe e histórico ficam na <b>conta do Claude da sua empresa</b>. As senhas dos sites ficam no cofre de senhas (Bitwarden): o Claude <b>nunca</b> vê as senhas.</p></div></div>
+    <div class="ib"><div class="ibi"><svg><use href="#i-star"/></svg></div><div><h3>Sua primeira tarefa</h3><p>No Task REC, crie uma <b>área</b> (por exemplo, “Fiscal”), entre nela e clique em <b>+ Nova tarefa</b>. O Task REC conversa com você e explica cada passo.</p></div></div>
+  </div>
+  <footer class="pf"><span>Como instalar o Task REC · <span data-k="cliente"></span></span><span class="sig">uma solução <svg viewBox="0 0 272 100"><use href="#lg-aia"/></svg> TECH</span><span class="pn"></span></footer>
+</section>
+
+<!-- =============================================================== SE ALGO DER ERRADO -->
+<section class="page">
+  <header class="ph"><div class="ph-l"><svg class="ph-logo" viewBox="0 0 846 216"><use href="#lg-taskrec"/></svg><span class="ph-doc">Guia de instalação</span></div><div class="ph-r">Ajuda</div></header>
+  <h1 class="big">Se algo der errado</h1>
+  <p class="lede">Calma: nada aqui estraga o computador. Ache o seu caso na lista abaixo.</p>
+  <div class="tbl">
+    <div class="tr"><div class="ti"><svg><use href="#g-zip"/></svg></div><div class="tp">Não aparece “Extrair tudo…”</div><div class="ts">Dê dois cliques no arquivo .zip. Quando ele abrir, arraste a pasta <b>Task REC</b> para a Área de Trabalho.</div></div>
+    <div class="tr"><div class="ti"><svg><use href="#i-monitor"/></svg></div><div class="tp">Não tenho o aplicativo do Claude</div><div class="ts">Baixe em <b>claude.ai/download</b>, instale e entre com a conta da empresa.</div></div>
+    <div class="tr"><div class="ti"><svg><use href="#i-folder-o"/></svg></div><div class="tp">Não acho a opção de adicionar a pasta</div><div class="ts">Atualize o aplicativo do Claude e procure o <b>+</b> na caixa de mensagem (ou “Escolher pasta”). Confira se está no aplicativo, não no site.</div></div>
+    <div class="tr"><div class="ti"><svg><use href="#i-shield"/></svg></div><div class="tp">O Claude disse que não consegue publicar</div><div class="ts">A conta precisa ser do plano <b>Team ou Enterprise</b>, com artefatos liberados. Mostre a resposta do Claude para quem administra o Claude na empresa.</div></div>
+    <div class="tr"><div class="ti"><svg><use href="#i-pencil"/></svg></div><div class="tp">O Claude quis mudar ou reescrever o arquivo</div><div class="ts">Não deixe. Comece uma <b>conversa nova</b> e repita os passos 3 e 4. O arquivo deve ser usado exatamente como veio.</div></div>
+    <div class="tr"><div class="ti"><svg><use href="#i-down"/></svg></div><div class="tp">Não aparece “Instalar como app”</div><div class="ts">Abra o link <b>dentro do aplicativo do Claude</b> no computador (não no navegador nem no celular).</div></div>
+    <div class="tr"><div class="ti"><svg><use href="#i-desk"/></svg></div><div class="tp">Aparece “abra o Task REC instalado no computador”</div><div class="ts">Você está vendo a página, não o programa. Clique em <b>Abrir o app</b> ou abra o Task REC pelo menu Iniciar.</div></div>
+    <div class="tr"><div class="ti"><svg><use href="#i-users"/></svg></div><div class="tp">Um colega abre o Task REC, mas nada fica salvo</div><div class="ts">O acesso dele está em “Pode ver”. No Claude, abra o Task REC › <b>Compartilhar</b> e troque para <b>Pode usar</b> (a pessoa ou a organização toda).</div></div>
+    <div class="tr"><div class="ti"><svg><use href="#i-key"/></svg></div><div class="tp">Esqueci a senha do Task REC</div><div class="ts">Outro administrador cria uma senha nova para você em <b>Equipe</b>. Se você for o único administrador, fale com a AIA Tech.</div></div>
+  </div>
+  <div class="help">
+    <div class="hi"><svg><use href="#i-help"/></svg></div>
+    <div><h3>Ainda com dúvida? A AIA Tech ajuda.</h3><p id="help-text"></p></div>
+  </div>
+  <footer class="pf"><span>Como instalar o Task REC · <span data-k="cliente"></span></span><span class="sig">uma solução <svg viewBox="0 0 272 100"><use href="#lg-aia"/></svg> TECH</span><span class="pn"></span></footer>
+</section>
+
+<!-- =============================================================== TEXTO DE INSTALAÇÃO -->
+<section class="page">
+  <header class="ph"><div class="ph-l"><svg class="ph-logo" viewBox="0 0 846 216"><use href="#lg-taskrec"/></svg><span class="ph-doc">Guia de instalação</span></div><div class="ph-r">Texto do passo 4</div></header>
+  <h1 class="big" style="font-size:30px">Texto de instalação</h1>
+  <p class="lede" style="margin-bottom:12px">É o mesmo texto do arquivo <b>PROMPT DE INSTALAÇÃO.txt</b>. Prefira copiar do arquivo; use esta página se precisar.</p>
+  <div class="pbox" data-k="prompt"></div>
+  <footer class="pf"><span>Como instalar o Task REC · <span data-k="cliente"></span></span><span class="sig">uma solução <svg viewBox="0 0 272 100"><use href="#lg-aia"/></svg> TECH</span><span class="pn"></span></footer>
+</section>
+
+<script>
+(() => {
+  /* Demo values used when the guide is opened directly (empacotar.py replaces #guia-dados). */
+  const DEMO = {
+    cliente: 'Horizonte Contabilidade', zip: 'Task REC - Horizonte Contabilidade.zip', logo: '', cor: '#E5121B',
+    versao: '1.0.0', data: new Date().toLocaleDateString('pt-BR'), contato: '',
+    prompt: 'Olá, Claude! Quero instalar o Task REC na conta do Claude da nossa empresa…\n\n(o texto completo é colocado aqui pelo empacotador)',
+  };
+  let d = {};
+  try { d = JSON.parse(document.getElementById('guia-dados').textContent || '{}') || {}; } catch (e) { d = {}; }
+  const D = Object.assign({}, DEMO, d);
+  for (const k of Object.keys(D)) if (typeof D[k] !== 'string') D[k] = String(D[k] ?? '');
+  if (!d.zip && d.cliente) D.zip = 'Task REC - ' + D.cliente + '.zip';
+
+  /* text slots: always textContent (values are data, never markup) */
+  document.querySelectorAll('[data-k]').forEach((el) => { el.textContent = D[el.dataset.k] || ''; });
+
+  /* client accent (only used for the initials badge on the cover) */
+  const hex = /^#([0-9a-f]{6})$/i.exec(D.cor || '');
+  if (hex) {
+    document.documentElement.style.setProperty('--accent', D.cor);
+    const n = parseInt(hex[1], 16), r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+    document.documentElement.style.setProperty('--accent-ink', lum > 0.62 ? '#17171b' : '#fff');
+  }
+
+  /* cover: client logo (data:image only) or initials + name */
+  const box = document.getElementById('cv-client');
+  if (/^data:image\/(png|jpeg|jpg|svg\+xml|webp);base64,[A-Za-z0-9+/=]+$/.test(D.logo)) {
+    const img = document.createElement('img'); img.alt = D.cliente; img.src = D.logo; box.append(img);
+  } else {
+    const words = D.cliente.split(/\s+/).filter((w) => w.length > 2 || /^[A-Z0-9]+$/.test(w));
+    const ini = document.createElement('span'); ini.className = 'ini';
+    ini.textContent = ((words[0] || D.cliente)[0] || '') + ((words[1] || '')[0] || '');
+    const nm = document.createElement('span'); nm.className = 'cn'; nm.textContent = D.cliente;
+    box.append(ini, nm);
+  }
+
+  /* progress dots */
+  document.querySelectorAll('.dots[data-step]').forEach((el) => {
+    const s = Number(el.dataset.step);
+    for (let i = 1; i <= 6; i++) { const x = document.createElement('i'); if (i < s) x.className = 'done'; if (i === s) x.className = 'on'; el.append(x); }
+  });
+
+  /* page numbers */
+  const pages = document.querySelectorAll('.page');
+  pages.forEach((p, i) => { const pn = p.querySelector('.pn'); if (pn) pn.textContent = 'página ' + (i + 1) + ' de ' + pages.length; });
+
+  /* help box: AIA contact only when given; never invented */
+  const help = document.getElementById('help-text');
+  if (D.contato.trim()) {
+    help.append('Fale com o suporte: ');
+    const c = document.createElement('span'); c.className = 'ct'; c.textContent = D.contato.trim(); help.append(c);
+  } else {
+    help.textContent = 'Fale com a AIA Tech pelo mesmo canal em que você recebeu este arquivo (por exemplo, o WhatsApp). Se puder, mande uma foto da tela.';
+  }
+
+  /* Callouts (.co) and cursors (.cur) with data-at are placed next to their target after layout, so they
+     stay right even when another font is used (e.g. Segoe UI on Windows).
+     data-side: right | left | top | bottom | tr (top-right corner) ; data-gap: px ; cursors: data-fx/fy = tip
+     position inside the target (0..1). */
+  function place() {
+    document.querySelectorAll('.stage, .tv').forEach((stage) => {
+      const sr = stage.getBoundingClientRect();
+      stage.querySelectorAll('[data-at]').forEach((el) => {
+        const t = stage.querySelector(el.dataset.at);
+        if (!t) return;
+        const r = t.getBoundingClientRect();
+        const w = el.getBoundingClientRect().width, h = el.getBoundingClientRect().height;
+        const gap = Number(el.dataset.gap || 12);
+        let x, y;
+        if (el.classList.contains('cur')) {
+          x = r.left + r.width * Number(el.dataset.fx || 0.7) - sr.left - 3;
+          y = r.top + r.height * Number(el.dataset.fy || 0.6) - sr.top - 3;
+        } else {
+          const cx = r.left + r.width / 2 - sr.left - w / 2, cy = r.top + r.height / 2 - sr.top - h / 2;
+          switch (el.dataset.side || 'right') {
+            case 'left': x = r.left - sr.left - gap - w; y = cy; break;
+            case 'top': x = cx; y = r.top - sr.top - gap - h; break;
+            case 'bottom': x = cx; y = r.bottom - sr.top + gap; break;
+            case 'tr': x = r.right - sr.left - w * 0.55; y = r.top - sr.top - h * 0.55; break;
+            default: x = r.right - sr.left + gap; y = cy;
+          }
+        }
+        el.style.left = Math.round(x + Number(el.dataset.dx || 0)) + 'px';
+        el.style.top = Math.round(y + Number(el.dataset.dy || 0)) + 'px';
+      });
+    });
+  }
+  /* the install text must fit its page: shrink the font a little if it is long */
+  function fitPrompt() {
+    const pb = document.querySelector('.pbox');
+    if (!pb) return;
+    const page = pb.closest('.page'), foot = page.querySelector('.pf');
+    const room = () => foot.getBoundingClientRect().top - pb.getBoundingClientRect().top - 14;
+    let fs = 10.5; pb.style.fontSize = fs + 'px';
+    while (pb.getBoundingClientRect().height > room() && fs > 7) { fs -= 0.25; pb.style.fontSize = fs + 'px'; }
+  }
+  fitPrompt();
+  place();
+
+  /* ready flag for the PDF renderer: after fonts and images (max 8 s), then placement again */
+  const imgs = Array.from(document.images).map((im) => (im.complete ? null : new Promise((r) => { im.onload = im.onerror = r; }))).filter(Boolean);
+  const fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  Promise.race([Promise.all([fonts, ...imgs]), new Promise((r) => setTimeout(r, 8000))]).then(() => {
+    fitPrompt();
+    place();
+    window.__GUIA_PRONTO__ = true; document.documentElement.dataset.pronto = '1';
+  });
+})();
+</script>
+</body>
+</html>

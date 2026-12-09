@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Certidão negativa de débitos — Prefeitura Municipal de Exemplo</title><link rel="stylesheet" href="/assets/portal.css"></head>
+<body>
+<header class="top"><div class="in"><div class="brasao" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 3 6v6c0 5 3.8 9.4 9 10 5.2-.6 9-5 9-10V6z" fill="#17324f"/><path d="M8 12h8M12 8v8" stroke="#fff" stroke-width="2"/></svg></div>
+<div><h1>Prefeitura Municipal de Exemplo</h1><p>Portal do Contribuinte</p></div><a class="entrar" href="/login.html">Entrar</a></div></header>
+<nav class="tabs" aria-label="Menu principal"><div class="in"><a href="/index.html">Início</a><a href="/certidoes.html" class="on">Serviços</a><a href="/index.html#tributos">Tributos</a><a href="/index.html#legislacao">Legislação</a><a href="/index.html#ajuda">Ajuda</a></div></nav>
+<main>
+<div class="crumbs"><a href="/index.html">Início</a> › <a href="/certidoes.html">Certidões</a> › Negativa de débitos</div>
+<h2>Certidão negativa de débitos</h2>
+<form class="box" id="form-cnd" novalidate>
+<div class="erro" id="erro" role="alert"></div>
+<div class="field"><label for="cnpj">CNPJ</label><input id="cnpj" name="cnpj" inputmode="numeric" placeholder="00.000.000/0000-00" autocomplete="off"><small>Digite só os números; a pontuação aparece sozinha.</small></div>
+<div class="field"><label for="finalidade">Finalidade</label><select id="finalidade" name="finalidade"><option value="">Escolha…</option><option value="licitacao">Licitação</option><option value="cadastro">Cadastro de fornecedor</option><option value="outros">Outros</option></select></div>
+<div class="captcha-box" id="captcha"><label class="captcha-check"><input type="checkbox" id="naorobo" name="naorobo"><span>Não sou um robô</span></label><div class="captcha-brand"><div class="logo"></div>Verificação<br>Privacidade · Termos</div></div>
+<button class="btn" type="submit">Gerar documento</button>
+</form>
+</main>
+<footer>Prefeitura Municipal de Exemplo · site fictício usado nos testes do Task REC</footer>
+<script>
+(function(){
+  var cnpj=document.getElementById('cnpj'), erro=document.getElementById('erro'), box=document.getElementById('captcha'), cb=document.getElementById('naorobo');
+  var verified=false, pending=null;
+  function mask(v){v=v.replace(/\D/g,'').slice(0,14);var o='';for(var i=0;i<v.length;i++){if(i===2||i===5)o+='.';if(i===8)o+='/';if(i===12)o+='-';o+=v[i];}return o;}
+  cnpj.addEventListener('input',function(){var p=cnpj.selectionStart;cnpj.value=mask(cnpj.value);});
+  cb.addEventListener('change',function(){
+    verified=false; box.classList.remove('done');
+    if(!cb.checked) return;
+    box.classList.add('wait');
+    pending=new Promise(function(r){setTimeout(function(){box.classList.remove('wait');box.classList.add('done');verified=true;pending=null;r();},400);});
+  });
+  function fail(m){erro.textContent=m;erro.classList.add('on');}
+  document.getElementById('form-cnd').addEventListener('submit',function(e){
+    e.preventDefault(); erro.classList.remove('on');
+    var d=cnpj.value.replace(/\D/g,'');
+    if(d.length!==14) return fail('CNPJ inválido. Confira os 14 números.');
+    if(!cb.checked) return fail('Marque “Não sou um robô” para continuar.');
+    Promise.resolve(pending).then(function(){
+      if(!verified) return fail('Marque “Não sou um robô” para continuar.');
+      var f=document.getElementById('finalidade').value||'outros';
+      location.href='/resultado.html?cnpj='+encodeURIComponent(cnpj.value)+'&finalidade='+encodeURIComponent(f);
+    });
+  });
+})();
+</script>
+</body></html>
